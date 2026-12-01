@@ -1,0 +1,4518 @@
+{
+  "statement_type": "balance_sheet",
+  "reporting_currency": "GBP",
+  "period_ended": "2024-12-31",
+  "sections": {
+    "non_current_assets": [
+      {
+        "line_code": "BS-PPE",
+        "label": "Property, plant and equipment (net)",
+        "amount_gbp": "9007351.12",
+        "null_reason": null,
+        "group_accounts": [
+          "1500",
+          "1510"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 7,
+            "entity_id": "US",
+            "source_code": "1500",
+            "source_currency": "USD",
+            "source_amount": "6800000.00",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 7,
+            "entity_id": "UK",
+            "source_code": "0030",
+            "source_currency": "GBP",
+            "source_amount": "2900000.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 5,
+            "entity_id": "IN",
+            "source_code": "IN-PPE",
+            "source_currency": "INR",
+            "source_amount": "520000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          },
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 8,
+            "entity_id": "US",
+            "source_code": "1510",
+            "source_currency": "USD",
+            "source_amount": "-2150000.00",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 8,
+            "entity_id": "UK",
+            "source_code": "0031",
+            "source_currency": "GBP",
+            "source_amount": "-1060000.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 2,
+            "entity_id": "US",
+            "source_code": "JE-002",
+            "source_currency": "USD",
+            "source_amount": "42000.00",
+            "transformation_step": "POSTED_JE_JE-002"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 8,
+            "entity_id": "UK",
+            "source_code": "JE-008",
+            "source_currency": "GBP",
+            "source_amount": "22000.00",
+            "transformation_step": "POSTED_JE_JE-008"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 6,
+            "entity_id": "IN",
+            "source_code": "IN-ACD",
+            "source_currency": "INR",
+            "source_amount": "-141000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 20,
+            "entity_id": "IN",
+            "source_code": "JE-020",
+            "source_currency": "INR",
+            "source_amount": "2250000.00",
+            "transformation_step": "POSTED_JE_JE-020"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          }
+        ]
+      },
+      {
+        "line_code": "BS-GW",
+        "label": "Goodwill",
+        "amount_gbp": "1375815.07",
+        "null_reason": null,
+        "group_accounts": [
+          "1700"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 10,
+            "entity_id": "US",
+            "source_code": "1610",
+            "source_currency": "USD",
+            "source_amount": "8274373.43",
+            "transformation_step": "ERP_INGEST"
+          }
+        ]
+      },
+      {
+        "line_code": "BS-INV",
+        "label": "Investments in subsidiaries",
+        "amount_gbp": "0.00",
+        "null_reason": null,
+        "group_accounts": [
+          "1600",
+          "1610"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 9,
+            "entity_id": "US",
+            "source_code": "1600",
+            "source_currency": "USD",
+            "source_amount": "1270000.00",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 9,
+            "entity_id": "US",
+            "source_code": "1600",
+            "source_currency": "USD",
+            "source_amount": "1270000.00",
+            "transformation_step": "ELIM_UK_INV"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 14,
+            "entity_id": "UK",
+            "source_code": "3000",
+            "source_currency": "GBP",
+            "source_amount": "-1000000.00",
+            "transformation_step": "ELIM_UK_SC"
+          },
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 10,
+            "entity_id": "US",
+            "source_code": "1610",
+            "source_currency": "USD",
+            "source_amount": "8274373.43",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 10,
+            "entity_id": "US",
+            "source_code": "1610",
+            "source_currency": "USD",
+            "source_amount": "8274373.43",
+            "transformation_step": "ERP_INGEST"
+          }
+        ]
+      }
+    ],
+    "current_assets": [
+      {
+        "line_code": "BS-CASH",
+        "label": "Cash and cash equivalents",
+        "amount_gbp": "7810225.90",
+        "null_reason": null,
+        "group_accounts": [
+          "1100"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 2,
+            "entity_id": "US",
+            "source_code": "1100",
+            "source_currency": "USD",
+            "source_amount": "4875000.00",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 2,
+            "entity_id": "UK",
+            "source_code": "1200",
+            "source_currency": "GBP",
+            "source_amount": "1240000.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 3,
+            "entity_id": "UK",
+            "source_code": "1210",
+            "source_currency": "SGD",
+            "source_amount": "40000.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 3,
+            "entity_id": "UK",
+            "source_code": "1210",
+            "source_currency": "SGD",
+            "source_amount": "40000.00",
+            "transformation_step": "ERP_INGEST"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 2,
+            "entity_id": "IN",
+            "source_code": "IN-BNK-01",
+            "source_currency": "INR",
+            "source_amount": "285000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          }
+        ]
+      },
+      {
+        "line_code": "BS-AR",
+        "label": "Trade receivables",
+        "amount_gbp": "6665436.66",
+        "null_reason": null,
+        "group_accounts": [
+          "1200"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 3,
+            "entity_id": "US",
+            "source_code": "1200",
+            "source_currency": "USD",
+            "source_amount": "3120000.00",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 4,
+            "entity_id": "UK",
+            "source_code": "1100",
+            "source_currency": "GBP",
+            "source_amount": "1985000.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 11,
+            "entity_id": "UK",
+            "source_code": "JE-011",
+            "source_currency": "GBP",
+            "source_amount": "9400.00",
+            "transformation_step": "POSTED_JE_JE-011"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 3,
+            "entity_id": "IN",
+            "source_code": "IN-AR",
+            "source_currency": "INR",
+            "source_amount": "236000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          }
+        ]
+      },
+      {
+        "line_code": "BS-ICAR",
+        "label": "Intercompany receivables",
+        "amount_gbp": "0.00",
+        "null_reason": null,
+        "group_accounts": [
+          "1250"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 4,
+            "entity_id": "US",
+            "source_code": "1250",
+            "source_currency": "USD",
+            "source_amount": "640000.00",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 2,
+            "entity_id": "US",
+            "source_code": "INV-US-2201",
+            "source_currency": "USD",
+            "source_amount": "157460.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 3,
+            "entity_id": "US",
+            "source_code": "INV-US-2224",
+            "source_currency": "USD",
+            "source_amount": "157460.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 4,
+            "entity_id": "US",
+            "source_code": "INV-US-2257",
+            "source_currency": "USD",
+            "source_amount": "157460.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 5,
+            "entity_id": "US",
+            "source_code": "INV-US-2268",
+            "source_currency": "USD",
+            "source_amount": "157460.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 6,
+            "entity_id": "US",
+            "source_code": "INV-US-2291",
+            "source_currency": "USD",
+            "source_amount": "10160.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 7,
+            "entity_id": "UK",
+            "source_code": "INV-US-2201",
+            "source_currency": "GBP",
+            "source_amount": "124770.21",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 8,
+            "entity_id": "UK",
+            "source_code": "INV-US-2224",
+            "source_currency": "GBP",
+            "source_amount": "124474.31",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 9,
+            "entity_id": "UK",
+            "source_code": "INV-US-2257",
+            "source_currency": "GBP",
+            "source_amount": "117771.13",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 10,
+            "entity_id": "UK",
+            "source_code": "INV-US-2268",
+            "source_currency": "GBP",
+            "source_amount": "123692.07",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 4,
+            "entity_id": "US",
+            "source_code": "1250",
+            "source_currency": "USD",
+            "source_amount": "640000.00",
+            "transformation_step": "IC_BS_US"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 10,
+            "entity_id": "UK",
+            "source_code": "2150",
+            "source_currency": "USD",
+            "source_amount": "-629840.00",
+            "transformation_step": "IC_BS_UK"
+          },
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 19,
+            "entity_id": "US",
+            "source_code": "4200",
+            "source_currency": "USD",
+            "source_amount": "-640000.00",
+            "transformation_step": "IC_PL_US"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 22,
+            "entity_id": "UK",
+            "source_code": "8210",
+            "source_currency": "GBP",
+            "source_amount": "490707.72",
+            "transformation_step": "IC_PL_UK"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_DIRECT_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 3,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:average",
+            "source_currency": "USD",
+            "source_amount": "1.2780",
+            "transformation_step": "FX_DIRECT_AVERAGE"
+          }
+        ]
+      },
+      {
+        "line_code": "BS-INVTY",
+        "label": "Inventory",
+        "amount_gbp": "3218502.18",
+        "null_reason": null,
+        "group_accounts": [
+          "1300"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 5,
+            "entity_id": "US",
+            "source_code": "1300",
+            "source_currency": "USD",
+            "source_amount": "1450000.00",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 5,
+            "entity_id": "UK",
+            "source_code": "1001",
+            "source_currency": "GBP",
+            "source_amount": "640000.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 4,
+            "entity_id": "US",
+            "source_code": "JE-004",
+            "source_currency": "USD",
+            "source_amount": "64500.00",
+            "transformation_step": "POSTED_JE_JE-004"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 4,
+            "entity_id": "IN",
+            "source_code": "IN-INV",
+            "source_currency": "INR",
+            "source_amount": "158000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          }
+        ]
+      },
+      {
+        "line_code": "BS-PREP",
+        "label": "Prepayments",
+        "amount_gbp": "497942.01",
+        "null_reason": null,
+        "group_accounts": [
+          "1400"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 6,
+            "entity_id": "US",
+            "source_code": "1400",
+            "source_currency": "USD",
+            "source_amount": "210000.00",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 6,
+            "entity_id": "UK",
+            "source_code": "1103",
+            "source_currency": "GBP",
+            "source_amount": "95000.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 3,
+            "entity_id": "US",
+            "source_code": "JE-003",
+            "source_currency": "USD",
+            "source_amount": "18000.00",
+            "transformation_step": "POSTED_JE_JE-003"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 10,
+            "entity_id": "UK",
+            "source_code": "JE-010",
+            "source_currency": "GBP",
+            "source_amount": "26000.00",
+            "transformation_step": "POSTED_JE_JE-010"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 7,
+            "entity_id": "IN",
+            "source_code": "IN-PRE",
+            "source_currency": "INR",
+            "source_amount": "24000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          }
+        ]
+      }
+    ],
+    "current_liabilities": [
+      {
+        "line_code": "BS-AP",
+        "label": "Trade payables",
+        "amount_gbp": "4104779.23",
+        "null_reason": null,
+        "group_accounts": [
+          "2100"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 11,
+            "entity_id": "US",
+            "source_code": "2100",
+            "source_currency": "USD",
+            "source_amount": "-1665000.00",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 9,
+            "entity_id": "UK",
+            "source_code": "2100",
+            "source_currency": "GBP",
+            "source_amount": "-1210000.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 8,
+            "entity_id": "IN",
+            "source_code": "IN-AP",
+            "source_currency": "INR",
+            "source_amount": "-168000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          }
+        ]
+      },
+      {
+        "line_code": "BS-ICAP",
+        "label": "Intercompany payables",
+        "amount_gbp": "0.00",
+        "null_reason": null,
+        "group_accounts": [
+          "2150"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 10,
+            "entity_id": "UK",
+            "source_code": "2150",
+            "source_currency": "USD",
+            "source_amount": "-629840.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 2,
+            "entity_id": "US",
+            "source_code": "INV-US-2201",
+            "source_currency": "USD",
+            "source_amount": "157460.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 3,
+            "entity_id": "US",
+            "source_code": "INV-US-2224",
+            "source_currency": "USD",
+            "source_amount": "157460.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 4,
+            "entity_id": "US",
+            "source_code": "INV-US-2257",
+            "source_currency": "USD",
+            "source_amount": "157460.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 5,
+            "entity_id": "US",
+            "source_code": "INV-US-2268",
+            "source_currency": "USD",
+            "source_amount": "157460.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 6,
+            "entity_id": "US",
+            "source_code": "INV-US-2291",
+            "source_currency": "USD",
+            "source_amount": "10160.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 7,
+            "entity_id": "UK",
+            "source_code": "INV-US-2201",
+            "source_currency": "GBP",
+            "source_amount": "124770.21",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 8,
+            "entity_id": "UK",
+            "source_code": "INV-US-2224",
+            "source_currency": "GBP",
+            "source_amount": "124474.31",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 9,
+            "entity_id": "UK",
+            "source_code": "INV-US-2257",
+            "source_currency": "GBP",
+            "source_amount": "117771.13",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 10,
+            "entity_id": "UK",
+            "source_code": "INV-US-2268",
+            "source_currency": "GBP",
+            "source_amount": "123692.07",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 4,
+            "entity_id": "US",
+            "source_code": "1250",
+            "source_currency": "USD",
+            "source_amount": "640000.00",
+            "transformation_step": "IC_BS_US"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 10,
+            "entity_id": "UK",
+            "source_code": "2150",
+            "source_currency": "USD",
+            "source_amount": "-629840.00",
+            "transformation_step": "IC_BS_UK"
+          },
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 19,
+            "entity_id": "US",
+            "source_code": "4200",
+            "source_currency": "USD",
+            "source_amount": "-640000.00",
+            "transformation_step": "IC_PL_US"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 22,
+            "entity_id": "UK",
+            "source_code": "8210",
+            "source_currency": "GBP",
+            "source_amount": "490707.72",
+            "transformation_step": "IC_PL_UK"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_DIRECT_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 3,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:average",
+            "source_currency": "USD",
+            "source_amount": "1.2780",
+            "transformation_step": "FX_DIRECT_AVERAGE"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 2,
+            "entity_id": "US",
+            "source_code": "INV-US-2201",
+            "source_currency": "USD",
+            "source_amount": "157460.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 3,
+            "entity_id": "US",
+            "source_code": "INV-US-2224",
+            "source_currency": "USD",
+            "source_amount": "157460.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 4,
+            "entity_id": "US",
+            "source_code": "INV-US-2257",
+            "source_currency": "USD",
+            "source_amount": "157460.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 5,
+            "entity_id": "US",
+            "source_code": "INV-US-2268",
+            "source_currency": "USD",
+            "source_amount": "157460.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 6,
+            "entity_id": "US",
+            "source_code": "INV-US-2291",
+            "source_currency": "USD",
+            "source_amount": "10160.00",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 7,
+            "entity_id": "UK",
+            "source_code": "INV-US-2201",
+            "source_currency": "GBP",
+            "source_amount": "124770.21",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 8,
+            "entity_id": "UK",
+            "source_code": "INV-US-2224",
+            "source_currency": "GBP",
+            "source_amount": "124474.31",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 9,
+            "entity_id": "UK",
+            "source_code": "INV-US-2257",
+            "source_currency": "GBP",
+            "source_amount": "117771.13",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "intercompany.csv",
+            "line_number": 10,
+            "entity_id": "UK",
+            "source_code": "INV-US-2268",
+            "source_currency": "GBP",
+            "source_amount": "123692.07",
+            "transformation_step": "IC_MATCH"
+          },
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 4,
+            "entity_id": "US",
+            "source_code": "1250",
+            "source_currency": "USD",
+            "source_amount": "640000.00",
+            "transformation_step": "IC_BS_US"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 10,
+            "entity_id": "UK",
+            "source_code": "2150",
+            "source_currency": "USD",
+            "source_amount": "-629840.00",
+            "transformation_step": "IC_BS_UK"
+          },
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 19,
+            "entity_id": "US",
+            "source_code": "4200",
+            "source_currency": "USD",
+            "source_amount": "-640000.00",
+            "transformation_step": "IC_PL_US"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 22,
+            "entity_id": "UK",
+            "source_code": "8210",
+            "source_currency": "GBP",
+            "source_amount": "490707.72",
+            "transformation_step": "IC_PL_UK"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_DIRECT_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 3,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:average",
+            "source_currency": "USD",
+            "source_amount": "1.2780",
+            "transformation_step": "FX_DIRECT_AVERAGE"
+          }
+        ]
+      },
+      {
+        "line_code": "BS-ACC",
+        "label": "Accruals",
+        "amount_gbp": "897534.40",
+        "null_reason": null,
+        "group_accounts": [
+          "2200"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 12,
+            "entity_id": "US",
+            "source_code": "2200",
+            "source_currency": "USD",
+            "source_amount": "-420000.00",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 11,
+            "entity_id": "UK",
+            "source_code": "2109",
+            "source_currency": "GBP",
+            "source_amount": "-41500.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 1,
+            "entity_id": "US",
+            "source_code": "JE-001",
+            "source_currency": "USD",
+            "source_amount": "85000.00",
+            "transformation_step": "POSTED_JE_JE-001"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 5,
+            "entity_id": "US",
+            "source_code": "JE-005",
+            "source_currency": "USD",
+            "source_amount": "31250.00",
+            "transformation_step": "POSTED_JE_JE-005"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 7,
+            "entity_id": "UK",
+            "source_code": "JE-007",
+            "source_currency": "GBP",
+            "source_amount": "6800.00",
+            "transformation_step": "POSTED_JE_JE-007"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 9,
+            "entity_id": "UK",
+            "source_code": "JE-009",
+            "source_currency": "GBP",
+            "source_amount": "64000.00",
+            "transformation_step": "POSTED_JE_JE-009"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 14,
+            "entity_id": "US",
+            "source_code": "JE-014",
+            "source_currency": "USD",
+            "source_amount": "48000.00",
+            "transformation_step": "POSTED_JE_JE-014"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 9,
+            "entity_id": "IN",
+            "source_code": "IN-ACR",
+            "source_currency": "INR",
+            "source_amount": "-41000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 12,
+            "entity_id": "IN",
+            "source_code": "JE-012",
+            "source_currency": "INR",
+            "source_amount": "1850000.00",
+            "transformation_step": "POSTED_JE_JE-012"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 13,
+            "entity_id": "IN",
+            "source_code": "JE-013",
+            "source_currency": "INR",
+            "source_amount": "2400000.00",
+            "transformation_step": "POSTED_JE_JE-013"
+          },
+          {
+            "file_name": "adjustments.json",
+            "line_number": 18,
+            "entity_id": "IN",
+            "source_code": "JE-018",
+            "source_currency": "INR",
+            "source_amount": "2700000.00",
+            "transformation_step": "POSTED_JE_JE-018"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          }
+        ]
+      },
+      {
+        "line_code": "BS-DEF",
+        "label": "Deferred income",
+        "amount_gbp": "483272.15",
+        "null_reason": null,
+        "group_accounts": [
+          "2300"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 13,
+            "entity_id": "US",
+            "source_code": "2300",
+            "source_currency": "USD",
+            "source_amount": "-380000.00",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 12,
+            "entity_id": "UK",
+            "source_code": "2310",
+            "source_currency": "GBP",
+            "source_amount": "-180000.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          }
+        ]
+      },
+      {
+        "line_code": "BS-TAX",
+        "label": "Income tax payable",
+        "amount_gbp": "770007.16",
+        "null_reason": null,
+        "group_accounts": [
+          "2400"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 14,
+            "entity_id": "US",
+            "source_code": "2400",
+            "source_currency": "USD",
+            "source_amount": "-310000.00",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 13,
+            "entity_id": "UK",
+            "source_code": "2202",
+            "source_currency": "GBP",
+            "source_amount": "-215000.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 10,
+            "entity_id": "IN",
+            "source_code": "IN-TAX",
+            "source_currency": "INR",
+            "source_amount": "-33000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          }
+        ]
+      }
+    ],
+    "non_current_liabilities": [
+      {
+        "line_code": "BS-LOAN",
+        "label": "Borrowings",
+        "amount_gbp": "3911844.93",
+        "null_reason": null,
+        "group_accounts": [
+          "2500"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 15,
+            "entity_id": "US",
+            "source_code": "2500",
+            "source_currency": "USD",
+            "source_amount": "-3500000.00",
+            "transformation_step": "US_BS_CLOSING"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 11,
+            "entity_id": "IN",
+            "source_code": "IN-TL",
+            "source_currency": "INR",
+            "source_amount": "-120000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          }
+        ]
+      }
+    ],
+    "equity": [
+      {
+        "line_code": "BS-SC",
+        "label": "Share capital",
+        "amount_gbp": "1250000.00",
+        "null_reason": null,
+        "group_accounts": [
+          "3100"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 16,
+            "entity_id": "US",
+            "source_code": "3100",
+            "source_currency": "USD",
+            "source_amount": "-2000000.00",
+            "transformation_step": "US_EQ_HISTORICAL_ANCHORED"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 14,
+            "entity_id": "UK",
+            "source_code": "3000",
+            "source_currency": "GBP",
+            "source_amount": "-1000000.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 12,
+            "entity_id": "IN",
+            "source_code": "IN-SC",
+            "source_currency": "INR",
+            "source_amount": "-250000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          },
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 9,
+            "entity_id": "US",
+            "source_code": "1600",
+            "source_currency": "USD",
+            "source_amount": "1270000.00",
+            "transformation_step": "ELIM_UK_INV"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 14,
+            "entity_id": "UK",
+            "source_code": "3000",
+            "source_currency": "GBP",
+            "source_amount": "-1000000.00",
+            "transformation_step": "ELIM_UK_SC"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 12,
+            "entity_id": "IN",
+            "source_code": "IN-SC",
+            "source_currency": "INR",
+            "source_amount": "-250000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          },
+          {
+            "file_name": "prior_year_group.csv",
+            "line_number": 2,
+            "entity_id": "GROUP",
+            "source_code": "3100",
+            "source_currency": "GBP",
+            "source_amount": "1250000.00",
+            "transformation_step": "PRIOR_YEAR_EQUITY_INGEST"
+          }
+        ]
+      },
+      {
+        "line_code": "BS-RE",
+        "label": "Retained earnings",
+        "amount_gbp": "15376670.82",
+        "null_reason": null,
+        "group_accounts": [
+          "3200"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 17,
+            "entity_id": "US",
+            "source_code": "3200",
+            "source_currency": "USD",
+            "source_amount": "-14069373.43",
+            "transformation_step": "US_EQ_HISTORICAL_ANCHORED"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 15,
+            "entity_id": "UK",
+            "source_code": "3200",
+            "source_currency": "GBP",
+            "source_amount": "-1641510.00",
+            "transformation_step": "UK_GBP_LEDGER"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 13,
+            "entity_id": "IN",
+            "source_code": "IN-RE",
+            "source_currency": "INR",
+            "source_amount": "-410000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 2,
+            "entity_id": "IN",
+            "source_code": "IN-REV@2024-04",
+            "source_currency": "INR",
+            "source_amount": "-65600000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 3,
+            "entity_id": "IN",
+            "source_code": "IN-REV@2024-05",
+            "source_currency": "INR",
+            "source_amount": "-67650000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 4,
+            "entity_id": "IN",
+            "source_code": "IN-REV@2024-06",
+            "source_currency": "INR",
+            "source_amount": "-71750000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 11,
+            "entity_id": "IN",
+            "source_code": "IN-COGS@2024-04",
+            "source_currency": "INR",
+            "source_amount": "38400000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 12,
+            "entity_id": "IN",
+            "source_code": "IN-COGS@2024-05",
+            "source_currency": "INR",
+            "source_amount": "39600000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 13,
+            "entity_id": "IN",
+            "source_code": "IN-COGS@2024-06",
+            "source_currency": "INR",
+            "source_amount": "42000000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 20,
+            "entity_id": "IN",
+            "source_code": "IN-EMP@2024-04",
+            "source_currency": "INR",
+            "source_amount": "10240000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 21,
+            "entity_id": "IN",
+            "source_code": "IN-EMP@2024-05",
+            "source_currency": "INR",
+            "source_amount": "10560000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 22,
+            "entity_id": "IN",
+            "source_code": "IN-EMP@2024-06",
+            "source_currency": "INR",
+            "source_amount": "11200000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 29,
+            "entity_id": "IN",
+            "source_code": "IN-RENT@2024-04",
+            "source_currency": "INR",
+            "source_amount": "2240000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 30,
+            "entity_id": "IN",
+            "source_code": "IN-RENT@2024-05",
+            "source_currency": "INR",
+            "source_amount": "2310000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 31,
+            "entity_id": "IN",
+            "source_code": "IN-RENT@2024-06",
+            "source_currency": "INR",
+            "source_amount": "2450000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 38,
+            "entity_id": "IN",
+            "source_code": "IN-DEP@2024-04",
+            "source_currency": "INR",
+            "source_amount": "2880000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 39,
+            "entity_id": "IN",
+            "source_code": "IN-DEP@2024-05",
+            "source_currency": "INR",
+            "source_amount": "2970000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 40,
+            "entity_id": "IN",
+            "source_code": "IN-DEP@2024-06",
+            "source_currency": "INR",
+            "source_amount": "3150000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 47,
+            "entity_id": "IN",
+            "source_code": "IN-OTH@2024-04",
+            "source_currency": "INR",
+            "source_amount": "3200000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 48,
+            "entity_id": "IN",
+            "source_code": "IN-OTH@2024-05",
+            "source_currency": "INR",
+            "source_amount": "3300000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 49,
+            "entity_id": "IN",
+            "source_code": "IN-OTH@2024-06",
+            "source_currency": "INR",
+            "source_amount": "3500000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 56,
+            "entity_id": "IN",
+            "source_code": "IN-FIN@2024-04",
+            "source_currency": "INR",
+            "source_amount": "1024000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 57,
+            "entity_id": "IN",
+            "source_code": "IN-FIN@2024-05",
+            "source_currency": "INR",
+            "source_amount": "1056000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 58,
+            "entity_id": "IN",
+            "source_code": "IN-FIN@2024-06",
+            "source_currency": "INR",
+            "source_amount": "1120000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 65,
+            "entity_id": "IN",
+            "source_code": "IN-TXE@2024-04",
+            "source_currency": "INR",
+            "source_amount": "1856000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 66,
+            "entity_id": "IN",
+            "source_code": "IN-TXE@2024-05",
+            "source_currency": "INR",
+            "source_amount": "1914000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 67,
+            "entity_id": "IN",
+            "source_code": "IN-TXE@2024-06",
+            "source_currency": "INR",
+            "source_amount": "2030000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 13,
+            "entity_id": "IN",
+            "source_code": "IN-RE",
+            "source_currency": "INR",
+            "source_amount": "-410000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 2,
+            "entity_id": "IN",
+            "source_code": "IN-REV@2024-04",
+            "source_currency": "INR",
+            "source_amount": "-65600000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 3,
+            "entity_id": "IN",
+            "source_code": "IN-REV@2024-05",
+            "source_currency": "INR",
+            "source_amount": "-67650000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 4,
+            "entity_id": "IN",
+            "source_code": "IN-REV@2024-06",
+            "source_currency": "INR",
+            "source_amount": "-71750000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 11,
+            "entity_id": "IN",
+            "source_code": "IN-COGS@2024-04",
+            "source_currency": "INR",
+            "source_amount": "38400000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 12,
+            "entity_id": "IN",
+            "source_code": "IN-COGS@2024-05",
+            "source_currency": "INR",
+            "source_amount": "39600000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 13,
+            "entity_id": "IN",
+            "source_code": "IN-COGS@2024-06",
+            "source_currency": "INR",
+            "source_amount": "42000000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 20,
+            "entity_id": "IN",
+            "source_code": "IN-EMP@2024-04",
+            "source_currency": "INR",
+            "source_amount": "10240000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 21,
+            "entity_id": "IN",
+            "source_code": "IN-EMP@2024-05",
+            "source_currency": "INR",
+            "source_amount": "10560000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 22,
+            "entity_id": "IN",
+            "source_code": "IN-EMP@2024-06",
+            "source_currency": "INR",
+            "source_amount": "11200000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 29,
+            "entity_id": "IN",
+            "source_code": "IN-RENT@2024-04",
+            "source_currency": "INR",
+            "source_amount": "2240000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 30,
+            "entity_id": "IN",
+            "source_code": "IN-RENT@2024-05",
+            "source_currency": "INR",
+            "source_amount": "2310000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 31,
+            "entity_id": "IN",
+            "source_code": "IN-RENT@2024-06",
+            "source_currency": "INR",
+            "source_amount": "2450000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 38,
+            "entity_id": "IN",
+            "source_code": "IN-DEP@2024-04",
+            "source_currency": "INR",
+            "source_amount": "2880000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 39,
+            "entity_id": "IN",
+            "source_code": "IN-DEP@2024-05",
+            "source_currency": "INR",
+            "source_amount": "2970000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 40,
+            "entity_id": "IN",
+            "source_code": "IN-DEP@2024-06",
+            "source_currency": "INR",
+            "source_amount": "3150000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 47,
+            "entity_id": "IN",
+            "source_code": "IN-OTH@2024-04",
+            "source_currency": "INR",
+            "source_amount": "3200000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 48,
+            "entity_id": "IN",
+            "source_code": "IN-OTH@2024-05",
+            "source_currency": "INR",
+            "source_amount": "3300000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 49,
+            "entity_id": "IN",
+            "source_code": "IN-OTH@2024-06",
+            "source_currency": "INR",
+            "source_amount": "3500000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 56,
+            "entity_id": "IN",
+            "source_code": "IN-FIN@2024-04",
+            "source_currency": "INR",
+            "source_amount": "1024000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 57,
+            "entity_id": "IN",
+            "source_code": "IN-FIN@2024-05",
+            "source_currency": "INR",
+            "source_amount": "1056000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 58,
+            "entity_id": "IN",
+            "source_code": "IN-FIN@2024-06",
+            "source_currency": "INR",
+            "source_amount": "1120000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 65,
+            "entity_id": "IN",
+            "source_code": "IN-TXE@2024-04",
+            "source_currency": "INR",
+            "source_amount": "1856000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 66,
+            "entity_id": "IN",
+            "source_code": "IN-TXE@2024-05",
+            "source_currency": "INR",
+            "source_amount": "1914000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 67,
+            "entity_id": "IN",
+            "source_code": "IN-TXE@2024-06",
+            "source_currency": "INR",
+            "source_amount": "2030000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          },
+          {
+            "file_name": "prior_year_group.csv",
+            "line_number": 3,
+            "entity_id": "GROUP",
+            "source_code": "3200",
+            "source_currency": "GBP",
+            "source_amount": "12604747.93",
+            "transformation_step": "PRIOR_YEAR_EQUITY_INGEST"
+          }
+        ]
+      },
+      {
+        "line_code": "BS-CTA",
+        "label": "Translation reserve",
+        "amount_gbp": "-1185453.26",
+        "null_reason": null,
+        "group_accounts": [
+          "3300"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 9,
+            "entity_id": "US",
+            "source_code": "1600",
+            "source_currency": "USD",
+            "source_amount": "1270000.00",
+            "transformation_step": "ELIM_UK_INV"
+          },
+          {
+            "file_name": "tb_uk.csv",
+            "line_number": 14,
+            "entity_id": "UK",
+            "source_code": "3000",
+            "source_currency": "GBP",
+            "source_amount": "-1000000.00",
+            "transformation_step": "ELIM_UK_SC"
+          },
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 10,
+            "entity_id": "US",
+            "source_code": "1610",
+            "source_currency": "USD",
+            "source_amount": "8274373.43",
+            "transformation_step": "ERP_INGEST"
+          },
+          {
+            "file_name": "prior_year_group.csv",
+            "line_number": 4,
+            "entity_id": "GROUP",
+            "source_code": "3300",
+            "source_currency": "GBP",
+            "source_amount": "412350.00",
+            "transformation_step": "PRIOR_YEAR_EQUITY_INGEST"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 2,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:opening",
+            "source_currency": "USD",
+            "source_amount": "1.2730",
+            "transformation_step": "POLICY2_CTA_MOVEMENT"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 3,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:average",
+            "source_currency": "USD",
+            "source_amount": "1.2780",
+            "transformation_step": "POLICY2_CTA_MOVEMENT"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 4,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:h2_average",
+            "source_currency": "USD",
+            "source_amount": "1.2840",
+            "transformation_step": "POLICY2_CTA_MOVEMENT"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 5,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:spot",
+            "source_currency": "USD",
+            "source_amount": "1.2645",
+            "transformation_step": "POLICY2_CTA_MOVEMENT"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "POLICY2_CTA_MOVEMENT"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 7,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:opening",
+            "source_currency": "INR",
+            "source_amount": "83.21",
+            "transformation_step": "POLICY2_CTA_MOVEMENT"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 8,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:average",
+            "source_currency": "INR",
+            "source_amount": "83.68",
+            "transformation_step": "POLICY2_CTA_MOVEMENT"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 9,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:h2_average",
+            "source_currency": "INR",
+            "source_amount": "83.95",
+            "transformation_step": "POLICY2_CTA_MOVEMENT"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 10,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:spot",
+            "source_currency": "INR",
+            "source_amount": "83.39",
+            "transformation_step": "POLICY2_CTA_MOVEMENT"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "POLICY2_CTA_MOVEMENT"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 12,
+            "entity_id": "GROUP",
+            "source_code": "GBP/SGD:opening",
+            "source_currency": "SGD",
+            "source_amount": "1.6830",
+            "transformation_step": "POLICY2_CTA_MOVEMENT"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 13,
+            "entity_id": "GROUP",
+            "source_code": "GBP/SGD:average",
+            "source_currency": "SGD",
+            "source_amount": "1.7120",
+            "transformation_step": "POLICY2_CTA_MOVEMENT"
+          }
+        ]
+      },
+      {
+        "line_code": "BS-NCI",
+        "label": "Non-controlling interest",
+        "amount_gbp": "1325107.53",
+        "null_reason": null,
+        "group_accounts": [
+          "3400"
+        ],
+        "source_lineage": [
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 12,
+            "entity_id": "IN",
+            "source_code": "IN-SC",
+            "source_currency": "INR",
+            "source_amount": "-250000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          },
+          {
+            "file_name": "tb_in.csv",
+            "line_number": 13,
+            "entity_id": "IN",
+            "source_code": "IN-RE",
+            "source_currency": "INR",
+            "source_amount": "-410000000.00",
+            "transformation_step": "IN_BS_31DEC24"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 2,
+            "entity_id": "IN",
+            "source_code": "IN-REV@2024-04",
+            "source_currency": "INR",
+            "source_amount": "-65600000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 3,
+            "entity_id": "IN",
+            "source_code": "IN-REV@2024-05",
+            "source_currency": "INR",
+            "source_amount": "-67650000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 4,
+            "entity_id": "IN",
+            "source_code": "IN-REV@2024-06",
+            "source_currency": "INR",
+            "source_amount": "-71750000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 11,
+            "entity_id": "IN",
+            "source_code": "IN-COGS@2024-04",
+            "source_currency": "INR",
+            "source_amount": "38400000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 12,
+            "entity_id": "IN",
+            "source_code": "IN-COGS@2024-05",
+            "source_currency": "INR",
+            "source_amount": "39600000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 13,
+            "entity_id": "IN",
+            "source_code": "IN-COGS@2024-06",
+            "source_currency": "INR",
+            "source_amount": "42000000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 20,
+            "entity_id": "IN",
+            "source_code": "IN-EMP@2024-04",
+            "source_currency": "INR",
+            "source_amount": "10240000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 21,
+            "entity_id": "IN",
+            "source_code": "IN-EMP@2024-05",
+            "source_currency": "INR",
+            "source_amount": "10560000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 22,
+            "entity_id": "IN",
+            "source_code": "IN-EMP@2024-06",
+            "source_currency": "INR",
+            "source_amount": "11200000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 29,
+            "entity_id": "IN",
+            "source_code": "IN-RENT@2024-04",
+            "source_currency": "INR",
+            "source_amount": "2240000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 30,
+            "entity_id": "IN",
+            "source_code": "IN-RENT@2024-05",
+            "source_currency": "INR",
+            "source_amount": "2310000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 31,
+            "entity_id": "IN",
+            "source_code": "IN-RENT@2024-06",
+            "source_currency": "INR",
+            "source_amount": "2450000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 38,
+            "entity_id": "IN",
+            "source_code": "IN-DEP@2024-04",
+            "source_currency": "INR",
+            "source_amount": "2880000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 39,
+            "entity_id": "IN",
+            "source_code": "IN-DEP@2024-05",
+            "source_currency": "INR",
+            "source_amount": "2970000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 40,
+            "entity_id": "IN",
+            "source_code": "IN-DEP@2024-06",
+            "source_currency": "INR",
+            "source_amount": "3150000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 47,
+            "entity_id": "IN",
+            "source_code": "IN-OTH@2024-04",
+            "source_currency": "INR",
+            "source_amount": "3200000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 48,
+            "entity_id": "IN",
+            "source_code": "IN-OTH@2024-05",
+            "source_currency": "INR",
+            "source_amount": "3300000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 49,
+            "entity_id": "IN",
+            "source_code": "IN-OTH@2024-06",
+            "source_currency": "INR",
+            "source_amount": "3500000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 56,
+            "entity_id": "IN",
+            "source_code": "IN-FIN@2024-04",
+            "source_currency": "INR",
+            "source_amount": "1024000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 57,
+            "entity_id": "IN",
+            "source_code": "IN-FIN@2024-05",
+            "source_currency": "INR",
+            "source_amount": "1056000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 58,
+            "entity_id": "IN",
+            "source_code": "IN-FIN@2024-06",
+            "source_currency": "INR",
+            "source_amount": "1120000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 65,
+            "entity_id": "IN",
+            "source_code": "IN-TXE@2024-04",
+            "source_currency": "INR",
+            "source_amount": "1856000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 66,
+            "entity_id": "IN",
+            "source_code": "IN-TXE@2024-05",
+            "source_currency": "INR",
+            "source_amount": "1914000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "in_pl_monthly.csv",
+            "line_number": 67,
+            "entity_id": "IN",
+            "source_code": "IN-TXE@2024-06",
+            "source_currency": "INR",
+            "source_amount": "2030000.00",
+            "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 6,
+            "entity_id": "GROUP",
+            "source_code": "GBP/USD:closing",
+            "source_currency": "USD",
+            "source_amount": "1.2530",
+            "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+          },
+          {
+            "file_name": "fx_rates.csv",
+            "line_number": 11,
+            "entity_id": "GROUP",
+            "source_code": "USD/INR:closing",
+            "source_currency": "INR",
+            "source_amount": "85.62",
+            "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+          },
+          {
+            "file_name": "tb_us.csv",
+            "line_number": 10,
+            "entity_id": "US",
+            "source_code": "1610",
+            "source_currency": "USD",
+            "source_amount": "8274373.43",
+            "transformation_step": "ERP_INGEST"
+          }
+        ]
+      }
+    ]
+  },
+  "totals": {
+    "total_assets": {
+      "line_code": "BS-TOT-ASSETS",
+      "label": "Total assets",
+      "amount_gbp": "28575272.95",
+      "null_reason": null,
+      "group_accounts": [
+        "1100",
+        "1200",
+        "1250",
+        "1300",
+        "1400",
+        "1500",
+        "1510",
+        "1600",
+        "1610",
+        "1700"
+      ],
+      "source_lineage": [
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 7,
+          "entity_id": "US",
+          "source_code": "1500",
+          "source_currency": "USD",
+          "source_amount": "6800000.00",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 7,
+          "entity_id": "UK",
+          "source_code": "0030",
+          "source_currency": "GBP",
+          "source_amount": "2900000.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 5,
+          "entity_id": "IN",
+          "source_code": "IN-PPE",
+          "source_currency": "INR",
+          "source_amount": "520000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 8,
+          "entity_id": "US",
+          "source_code": "1510",
+          "source_currency": "USD",
+          "source_amount": "-2150000.00",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 8,
+          "entity_id": "UK",
+          "source_code": "0031",
+          "source_currency": "GBP",
+          "source_amount": "-1060000.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 2,
+          "entity_id": "US",
+          "source_code": "JE-002",
+          "source_currency": "USD",
+          "source_amount": "42000.00",
+          "transformation_step": "POSTED_JE_JE-002"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 8,
+          "entity_id": "UK",
+          "source_code": "JE-008",
+          "source_currency": "GBP",
+          "source_amount": "22000.00",
+          "transformation_step": "POSTED_JE_JE-008"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 6,
+          "entity_id": "IN",
+          "source_code": "IN-ACD",
+          "source_currency": "INR",
+          "source_amount": "-141000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 20,
+          "entity_id": "IN",
+          "source_code": "JE-020",
+          "source_currency": "INR",
+          "source_amount": "2250000.00",
+          "transformation_step": "POSTED_JE_JE-020"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 10,
+          "entity_id": "US",
+          "source_code": "1610",
+          "source_currency": "USD",
+          "source_amount": "8274373.43",
+          "transformation_step": "ERP_INGEST"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 9,
+          "entity_id": "US",
+          "source_code": "1600",
+          "source_currency": "USD",
+          "source_amount": "1270000.00",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 9,
+          "entity_id": "US",
+          "source_code": "1600",
+          "source_currency": "USD",
+          "source_amount": "1270000.00",
+          "transformation_step": "ELIM_UK_INV"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 14,
+          "entity_id": "UK",
+          "source_code": "3000",
+          "source_currency": "GBP",
+          "source_amount": "-1000000.00",
+          "transformation_step": "ELIM_UK_SC"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 10,
+          "entity_id": "US",
+          "source_code": "1610",
+          "source_currency": "USD",
+          "source_amount": "8274373.43",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 10,
+          "entity_id": "US",
+          "source_code": "1610",
+          "source_currency": "USD",
+          "source_amount": "8274373.43",
+          "transformation_step": "ERP_INGEST"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 2,
+          "entity_id": "US",
+          "source_code": "1100",
+          "source_currency": "USD",
+          "source_amount": "4875000.00",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 2,
+          "entity_id": "UK",
+          "source_code": "1200",
+          "source_currency": "GBP",
+          "source_amount": "1240000.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 3,
+          "entity_id": "UK",
+          "source_code": "1210",
+          "source_currency": "SGD",
+          "source_amount": "40000.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 3,
+          "entity_id": "UK",
+          "source_code": "1210",
+          "source_currency": "SGD",
+          "source_amount": "40000.00",
+          "transformation_step": "ERP_INGEST"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 2,
+          "entity_id": "IN",
+          "source_code": "IN-BNK-01",
+          "source_currency": "INR",
+          "source_amount": "285000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 3,
+          "entity_id": "US",
+          "source_code": "1200",
+          "source_currency": "USD",
+          "source_amount": "3120000.00",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 4,
+          "entity_id": "UK",
+          "source_code": "1100",
+          "source_currency": "GBP",
+          "source_amount": "1985000.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 11,
+          "entity_id": "UK",
+          "source_code": "JE-011",
+          "source_currency": "GBP",
+          "source_amount": "9400.00",
+          "transformation_step": "POSTED_JE_JE-011"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 3,
+          "entity_id": "IN",
+          "source_code": "IN-AR",
+          "source_currency": "INR",
+          "source_amount": "236000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 4,
+          "entity_id": "US",
+          "source_code": "1250",
+          "source_currency": "USD",
+          "source_amount": "640000.00",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 2,
+          "entity_id": "US",
+          "source_code": "INV-US-2201",
+          "source_currency": "USD",
+          "source_amount": "157460.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 3,
+          "entity_id": "US",
+          "source_code": "INV-US-2224",
+          "source_currency": "USD",
+          "source_amount": "157460.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 4,
+          "entity_id": "US",
+          "source_code": "INV-US-2257",
+          "source_currency": "USD",
+          "source_amount": "157460.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 5,
+          "entity_id": "US",
+          "source_code": "INV-US-2268",
+          "source_currency": "USD",
+          "source_amount": "157460.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 6,
+          "entity_id": "US",
+          "source_code": "INV-US-2291",
+          "source_currency": "USD",
+          "source_amount": "10160.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 7,
+          "entity_id": "UK",
+          "source_code": "INV-US-2201",
+          "source_currency": "GBP",
+          "source_amount": "124770.21",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 8,
+          "entity_id": "UK",
+          "source_code": "INV-US-2224",
+          "source_currency": "GBP",
+          "source_amount": "124474.31",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 9,
+          "entity_id": "UK",
+          "source_code": "INV-US-2257",
+          "source_currency": "GBP",
+          "source_amount": "117771.13",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 10,
+          "entity_id": "UK",
+          "source_code": "INV-US-2268",
+          "source_currency": "GBP",
+          "source_amount": "123692.07",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 4,
+          "entity_id": "US",
+          "source_code": "1250",
+          "source_currency": "USD",
+          "source_amount": "640000.00",
+          "transformation_step": "IC_BS_US"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 10,
+          "entity_id": "UK",
+          "source_code": "2150",
+          "source_currency": "USD",
+          "source_amount": "-629840.00",
+          "transformation_step": "IC_BS_UK"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 19,
+          "entity_id": "US",
+          "source_code": "4200",
+          "source_currency": "USD",
+          "source_amount": "-640000.00",
+          "transformation_step": "IC_PL_US"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 22,
+          "entity_id": "UK",
+          "source_code": "8210",
+          "source_currency": "GBP",
+          "source_amount": "490707.72",
+          "transformation_step": "IC_PL_UK"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_DIRECT_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 3,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:average",
+          "source_currency": "USD",
+          "source_amount": "1.2780",
+          "transformation_step": "FX_DIRECT_AVERAGE"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 5,
+          "entity_id": "US",
+          "source_code": "1300",
+          "source_currency": "USD",
+          "source_amount": "1450000.00",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 5,
+          "entity_id": "UK",
+          "source_code": "1001",
+          "source_currency": "GBP",
+          "source_amount": "640000.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 4,
+          "entity_id": "US",
+          "source_code": "JE-004",
+          "source_currency": "USD",
+          "source_amount": "64500.00",
+          "transformation_step": "POSTED_JE_JE-004"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 4,
+          "entity_id": "IN",
+          "source_code": "IN-INV",
+          "source_currency": "INR",
+          "source_amount": "158000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 6,
+          "entity_id": "US",
+          "source_code": "1400",
+          "source_currency": "USD",
+          "source_amount": "210000.00",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 6,
+          "entity_id": "UK",
+          "source_code": "1103",
+          "source_currency": "GBP",
+          "source_amount": "95000.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 3,
+          "entity_id": "US",
+          "source_code": "JE-003",
+          "source_currency": "USD",
+          "source_amount": "18000.00",
+          "transformation_step": "POSTED_JE_JE-003"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 10,
+          "entity_id": "UK",
+          "source_code": "JE-010",
+          "source_currency": "GBP",
+          "source_amount": "26000.00",
+          "transformation_step": "POSTED_JE_JE-010"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 7,
+          "entity_id": "IN",
+          "source_code": "IN-PRE",
+          "source_currency": "INR",
+          "source_amount": "24000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        }
+      ]
+    },
+    "total_liabilities": {
+      "line_code": "BS-TOT-LIAB",
+      "label": "Total liabilities",
+      "amount_gbp": "10167437.86",
+      "null_reason": null,
+      "group_accounts": [
+        "2100",
+        "2150",
+        "2200",
+        "2300",
+        "2400",
+        "2500"
+      ],
+      "source_lineage": [
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 11,
+          "entity_id": "US",
+          "source_code": "2100",
+          "source_currency": "USD",
+          "source_amount": "-1665000.00",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 9,
+          "entity_id": "UK",
+          "source_code": "2100",
+          "source_currency": "GBP",
+          "source_amount": "-1210000.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 8,
+          "entity_id": "IN",
+          "source_code": "IN-AP",
+          "source_currency": "INR",
+          "source_amount": "-168000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 10,
+          "entity_id": "UK",
+          "source_code": "2150",
+          "source_currency": "USD",
+          "source_amount": "-629840.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 2,
+          "entity_id": "US",
+          "source_code": "INV-US-2201",
+          "source_currency": "USD",
+          "source_amount": "157460.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 3,
+          "entity_id": "US",
+          "source_code": "INV-US-2224",
+          "source_currency": "USD",
+          "source_amount": "157460.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 4,
+          "entity_id": "US",
+          "source_code": "INV-US-2257",
+          "source_currency": "USD",
+          "source_amount": "157460.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 5,
+          "entity_id": "US",
+          "source_code": "INV-US-2268",
+          "source_currency": "USD",
+          "source_amount": "157460.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 6,
+          "entity_id": "US",
+          "source_code": "INV-US-2291",
+          "source_currency": "USD",
+          "source_amount": "10160.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 7,
+          "entity_id": "UK",
+          "source_code": "INV-US-2201",
+          "source_currency": "GBP",
+          "source_amount": "124770.21",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 8,
+          "entity_id": "UK",
+          "source_code": "INV-US-2224",
+          "source_currency": "GBP",
+          "source_amount": "124474.31",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 9,
+          "entity_id": "UK",
+          "source_code": "INV-US-2257",
+          "source_currency": "GBP",
+          "source_amount": "117771.13",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 10,
+          "entity_id": "UK",
+          "source_code": "INV-US-2268",
+          "source_currency": "GBP",
+          "source_amount": "123692.07",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 4,
+          "entity_id": "US",
+          "source_code": "1250",
+          "source_currency": "USD",
+          "source_amount": "640000.00",
+          "transformation_step": "IC_BS_US"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 10,
+          "entity_id": "UK",
+          "source_code": "2150",
+          "source_currency": "USD",
+          "source_amount": "-629840.00",
+          "transformation_step": "IC_BS_UK"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 19,
+          "entity_id": "US",
+          "source_code": "4200",
+          "source_currency": "USD",
+          "source_amount": "-640000.00",
+          "transformation_step": "IC_PL_US"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 22,
+          "entity_id": "UK",
+          "source_code": "8210",
+          "source_currency": "GBP",
+          "source_amount": "490707.72",
+          "transformation_step": "IC_PL_UK"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_DIRECT_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 3,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:average",
+          "source_currency": "USD",
+          "source_amount": "1.2780",
+          "transformation_step": "FX_DIRECT_AVERAGE"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 2,
+          "entity_id": "US",
+          "source_code": "INV-US-2201",
+          "source_currency": "USD",
+          "source_amount": "157460.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 3,
+          "entity_id": "US",
+          "source_code": "INV-US-2224",
+          "source_currency": "USD",
+          "source_amount": "157460.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 4,
+          "entity_id": "US",
+          "source_code": "INV-US-2257",
+          "source_currency": "USD",
+          "source_amount": "157460.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 5,
+          "entity_id": "US",
+          "source_code": "INV-US-2268",
+          "source_currency": "USD",
+          "source_amount": "157460.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 6,
+          "entity_id": "US",
+          "source_code": "INV-US-2291",
+          "source_currency": "USD",
+          "source_amount": "10160.00",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 7,
+          "entity_id": "UK",
+          "source_code": "INV-US-2201",
+          "source_currency": "GBP",
+          "source_amount": "124770.21",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 8,
+          "entity_id": "UK",
+          "source_code": "INV-US-2224",
+          "source_currency": "GBP",
+          "source_amount": "124474.31",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 9,
+          "entity_id": "UK",
+          "source_code": "INV-US-2257",
+          "source_currency": "GBP",
+          "source_amount": "117771.13",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "intercompany.csv",
+          "line_number": 10,
+          "entity_id": "UK",
+          "source_code": "INV-US-2268",
+          "source_currency": "GBP",
+          "source_amount": "123692.07",
+          "transformation_step": "IC_MATCH"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 4,
+          "entity_id": "US",
+          "source_code": "1250",
+          "source_currency": "USD",
+          "source_amount": "640000.00",
+          "transformation_step": "IC_BS_US"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 10,
+          "entity_id": "UK",
+          "source_code": "2150",
+          "source_currency": "USD",
+          "source_amount": "-629840.00",
+          "transformation_step": "IC_BS_UK"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 19,
+          "entity_id": "US",
+          "source_code": "4200",
+          "source_currency": "USD",
+          "source_amount": "-640000.00",
+          "transformation_step": "IC_PL_US"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 22,
+          "entity_id": "UK",
+          "source_code": "8210",
+          "source_currency": "GBP",
+          "source_amount": "490707.72",
+          "transformation_step": "IC_PL_UK"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_DIRECT_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 3,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:average",
+          "source_currency": "USD",
+          "source_amount": "1.2780",
+          "transformation_step": "FX_DIRECT_AVERAGE"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 12,
+          "entity_id": "US",
+          "source_code": "2200",
+          "source_currency": "USD",
+          "source_amount": "-420000.00",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 11,
+          "entity_id": "UK",
+          "source_code": "2109",
+          "source_currency": "GBP",
+          "source_amount": "-41500.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 1,
+          "entity_id": "US",
+          "source_code": "JE-001",
+          "source_currency": "USD",
+          "source_amount": "85000.00",
+          "transformation_step": "POSTED_JE_JE-001"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 5,
+          "entity_id": "US",
+          "source_code": "JE-005",
+          "source_currency": "USD",
+          "source_amount": "31250.00",
+          "transformation_step": "POSTED_JE_JE-005"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 7,
+          "entity_id": "UK",
+          "source_code": "JE-007",
+          "source_currency": "GBP",
+          "source_amount": "6800.00",
+          "transformation_step": "POSTED_JE_JE-007"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 9,
+          "entity_id": "UK",
+          "source_code": "JE-009",
+          "source_currency": "GBP",
+          "source_amount": "64000.00",
+          "transformation_step": "POSTED_JE_JE-009"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 14,
+          "entity_id": "US",
+          "source_code": "JE-014",
+          "source_currency": "USD",
+          "source_amount": "48000.00",
+          "transformation_step": "POSTED_JE_JE-014"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 9,
+          "entity_id": "IN",
+          "source_code": "IN-ACR",
+          "source_currency": "INR",
+          "source_amount": "-41000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 12,
+          "entity_id": "IN",
+          "source_code": "JE-012",
+          "source_currency": "INR",
+          "source_amount": "1850000.00",
+          "transformation_step": "POSTED_JE_JE-012"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 13,
+          "entity_id": "IN",
+          "source_code": "JE-013",
+          "source_currency": "INR",
+          "source_amount": "2400000.00",
+          "transformation_step": "POSTED_JE_JE-013"
+        },
+        {
+          "file_name": "adjustments.json",
+          "line_number": 18,
+          "entity_id": "IN",
+          "source_code": "JE-018",
+          "source_currency": "INR",
+          "source_amount": "2700000.00",
+          "transformation_step": "POSTED_JE_JE-018"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 13,
+          "entity_id": "US",
+          "source_code": "2300",
+          "source_currency": "USD",
+          "source_amount": "-380000.00",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 12,
+          "entity_id": "UK",
+          "source_code": "2310",
+          "source_currency": "GBP",
+          "source_amount": "-180000.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 14,
+          "entity_id": "US",
+          "source_code": "2400",
+          "source_currency": "USD",
+          "source_amount": "-310000.00",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 13,
+          "entity_id": "UK",
+          "source_code": "2202",
+          "source_currency": "GBP",
+          "source_amount": "-215000.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 10,
+          "entity_id": "IN",
+          "source_code": "IN-TAX",
+          "source_currency": "INR",
+          "source_amount": "-33000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 15,
+          "entity_id": "US",
+          "source_code": "2500",
+          "source_currency": "USD",
+          "source_amount": "-3500000.00",
+          "transformation_step": "US_BS_CLOSING"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 11,
+          "entity_id": "IN",
+          "source_code": "IN-TL",
+          "source_currency": "INR",
+          "source_amount": "-120000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        }
+      ]
+    },
+    "total_equity": {
+      "line_code": "BS-TOT-EQ",
+      "label": "Total equity",
+      "amount_gbp": "18407835.08",
+      "null_reason": null,
+      "group_accounts": [
+        "3100",
+        "3200",
+        "3300",
+        "3400"
+      ],
+      "source_lineage": [
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 16,
+          "entity_id": "US",
+          "source_code": "3100",
+          "source_currency": "USD",
+          "source_amount": "-2000000.00",
+          "transformation_step": "US_EQ_HISTORICAL_ANCHORED"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 14,
+          "entity_id": "UK",
+          "source_code": "3000",
+          "source_currency": "GBP",
+          "source_amount": "-1000000.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 12,
+          "entity_id": "IN",
+          "source_code": "IN-SC",
+          "source_currency": "INR",
+          "source_amount": "-250000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 9,
+          "entity_id": "US",
+          "source_code": "1600",
+          "source_currency": "USD",
+          "source_amount": "1270000.00",
+          "transformation_step": "ELIM_UK_INV"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 14,
+          "entity_id": "UK",
+          "source_code": "3000",
+          "source_currency": "GBP",
+          "source_amount": "-1000000.00",
+          "transformation_step": "ELIM_UK_SC"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 12,
+          "entity_id": "IN",
+          "source_code": "IN-SC",
+          "source_currency": "INR",
+          "source_amount": "-250000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "prior_year_group.csv",
+          "line_number": 2,
+          "entity_id": "GROUP",
+          "source_code": "3100",
+          "source_currency": "GBP",
+          "source_amount": "1250000.00",
+          "transformation_step": "PRIOR_YEAR_EQUITY_INGEST"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 17,
+          "entity_id": "US",
+          "source_code": "3200",
+          "source_currency": "USD",
+          "source_amount": "-14069373.43",
+          "transformation_step": "US_EQ_HISTORICAL_ANCHORED"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 15,
+          "entity_id": "UK",
+          "source_code": "3200",
+          "source_currency": "GBP",
+          "source_amount": "-1641510.00",
+          "transformation_step": "UK_GBP_LEDGER"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 13,
+          "entity_id": "IN",
+          "source_code": "IN-RE",
+          "source_currency": "INR",
+          "source_amount": "-410000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 2,
+          "entity_id": "IN",
+          "source_code": "IN-REV@2024-04",
+          "source_currency": "INR",
+          "source_amount": "-65600000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 3,
+          "entity_id": "IN",
+          "source_code": "IN-REV@2024-05",
+          "source_currency": "INR",
+          "source_amount": "-67650000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 4,
+          "entity_id": "IN",
+          "source_code": "IN-REV@2024-06",
+          "source_currency": "INR",
+          "source_amount": "-71750000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 11,
+          "entity_id": "IN",
+          "source_code": "IN-COGS@2024-04",
+          "source_currency": "INR",
+          "source_amount": "38400000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 12,
+          "entity_id": "IN",
+          "source_code": "IN-COGS@2024-05",
+          "source_currency": "INR",
+          "source_amount": "39600000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 13,
+          "entity_id": "IN",
+          "source_code": "IN-COGS@2024-06",
+          "source_currency": "INR",
+          "source_amount": "42000000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 20,
+          "entity_id": "IN",
+          "source_code": "IN-EMP@2024-04",
+          "source_currency": "INR",
+          "source_amount": "10240000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 21,
+          "entity_id": "IN",
+          "source_code": "IN-EMP@2024-05",
+          "source_currency": "INR",
+          "source_amount": "10560000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 22,
+          "entity_id": "IN",
+          "source_code": "IN-EMP@2024-06",
+          "source_currency": "INR",
+          "source_amount": "11200000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 29,
+          "entity_id": "IN",
+          "source_code": "IN-RENT@2024-04",
+          "source_currency": "INR",
+          "source_amount": "2240000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 30,
+          "entity_id": "IN",
+          "source_code": "IN-RENT@2024-05",
+          "source_currency": "INR",
+          "source_amount": "2310000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 31,
+          "entity_id": "IN",
+          "source_code": "IN-RENT@2024-06",
+          "source_currency": "INR",
+          "source_amount": "2450000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 38,
+          "entity_id": "IN",
+          "source_code": "IN-DEP@2024-04",
+          "source_currency": "INR",
+          "source_amount": "2880000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 39,
+          "entity_id": "IN",
+          "source_code": "IN-DEP@2024-05",
+          "source_currency": "INR",
+          "source_amount": "2970000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 40,
+          "entity_id": "IN",
+          "source_code": "IN-DEP@2024-06",
+          "source_currency": "INR",
+          "source_amount": "3150000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 47,
+          "entity_id": "IN",
+          "source_code": "IN-OTH@2024-04",
+          "source_currency": "INR",
+          "source_amount": "3200000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 48,
+          "entity_id": "IN",
+          "source_code": "IN-OTH@2024-05",
+          "source_currency": "INR",
+          "source_amount": "3300000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 49,
+          "entity_id": "IN",
+          "source_code": "IN-OTH@2024-06",
+          "source_currency": "INR",
+          "source_amount": "3500000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 56,
+          "entity_id": "IN",
+          "source_code": "IN-FIN@2024-04",
+          "source_currency": "INR",
+          "source_amount": "1024000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 57,
+          "entity_id": "IN",
+          "source_code": "IN-FIN@2024-05",
+          "source_currency": "INR",
+          "source_amount": "1056000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 58,
+          "entity_id": "IN",
+          "source_code": "IN-FIN@2024-06",
+          "source_currency": "INR",
+          "source_amount": "1120000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 65,
+          "entity_id": "IN",
+          "source_code": "IN-TXE@2024-04",
+          "source_currency": "INR",
+          "source_amount": "1856000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 66,
+          "entity_id": "IN",
+          "source_code": "IN-TXE@2024-05",
+          "source_currency": "INR",
+          "source_amount": "1914000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 67,
+          "entity_id": "IN",
+          "source_code": "IN-TXE@2024-06",
+          "source_currency": "INR",
+          "source_amount": "2030000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 13,
+          "entity_id": "IN",
+          "source_code": "IN-RE",
+          "source_currency": "INR",
+          "source_amount": "-410000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 2,
+          "entity_id": "IN",
+          "source_code": "IN-REV@2024-04",
+          "source_currency": "INR",
+          "source_amount": "-65600000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 3,
+          "entity_id": "IN",
+          "source_code": "IN-REV@2024-05",
+          "source_currency": "INR",
+          "source_amount": "-67650000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 4,
+          "entity_id": "IN",
+          "source_code": "IN-REV@2024-06",
+          "source_currency": "INR",
+          "source_amount": "-71750000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 11,
+          "entity_id": "IN",
+          "source_code": "IN-COGS@2024-04",
+          "source_currency": "INR",
+          "source_amount": "38400000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 12,
+          "entity_id": "IN",
+          "source_code": "IN-COGS@2024-05",
+          "source_currency": "INR",
+          "source_amount": "39600000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 13,
+          "entity_id": "IN",
+          "source_code": "IN-COGS@2024-06",
+          "source_currency": "INR",
+          "source_amount": "42000000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 20,
+          "entity_id": "IN",
+          "source_code": "IN-EMP@2024-04",
+          "source_currency": "INR",
+          "source_amount": "10240000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 21,
+          "entity_id": "IN",
+          "source_code": "IN-EMP@2024-05",
+          "source_currency": "INR",
+          "source_amount": "10560000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 22,
+          "entity_id": "IN",
+          "source_code": "IN-EMP@2024-06",
+          "source_currency": "INR",
+          "source_amount": "11200000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 29,
+          "entity_id": "IN",
+          "source_code": "IN-RENT@2024-04",
+          "source_currency": "INR",
+          "source_amount": "2240000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 30,
+          "entity_id": "IN",
+          "source_code": "IN-RENT@2024-05",
+          "source_currency": "INR",
+          "source_amount": "2310000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 31,
+          "entity_id": "IN",
+          "source_code": "IN-RENT@2024-06",
+          "source_currency": "INR",
+          "source_amount": "2450000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 38,
+          "entity_id": "IN",
+          "source_code": "IN-DEP@2024-04",
+          "source_currency": "INR",
+          "source_amount": "2880000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 39,
+          "entity_id": "IN",
+          "source_code": "IN-DEP@2024-05",
+          "source_currency": "INR",
+          "source_amount": "2970000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 40,
+          "entity_id": "IN",
+          "source_code": "IN-DEP@2024-06",
+          "source_currency": "INR",
+          "source_amount": "3150000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 47,
+          "entity_id": "IN",
+          "source_code": "IN-OTH@2024-04",
+          "source_currency": "INR",
+          "source_amount": "3200000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 48,
+          "entity_id": "IN",
+          "source_code": "IN-OTH@2024-05",
+          "source_currency": "INR",
+          "source_amount": "3300000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 49,
+          "entity_id": "IN",
+          "source_code": "IN-OTH@2024-06",
+          "source_currency": "INR",
+          "source_amount": "3500000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 56,
+          "entity_id": "IN",
+          "source_code": "IN-FIN@2024-04",
+          "source_currency": "INR",
+          "source_amount": "1024000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 57,
+          "entity_id": "IN",
+          "source_code": "IN-FIN@2024-05",
+          "source_currency": "INR",
+          "source_amount": "1056000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 58,
+          "entity_id": "IN",
+          "source_code": "IN-FIN@2024-06",
+          "source_currency": "INR",
+          "source_amount": "1120000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 65,
+          "entity_id": "IN",
+          "source_code": "IN-TXE@2024-04",
+          "source_currency": "INR",
+          "source_amount": "1856000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 66,
+          "entity_id": "IN",
+          "source_code": "IN-TXE@2024-05",
+          "source_currency": "INR",
+          "source_amount": "1914000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 67,
+          "entity_id": "IN",
+          "source_code": "IN-TXE@2024-06",
+          "source_currency": "INR",
+          "source_amount": "2030000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "prior_year_group.csv",
+          "line_number": 3,
+          "entity_id": "GROUP",
+          "source_code": "3200",
+          "source_currency": "GBP",
+          "source_amount": "12604747.93",
+          "transformation_step": "PRIOR_YEAR_EQUITY_INGEST"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 9,
+          "entity_id": "US",
+          "source_code": "1600",
+          "source_currency": "USD",
+          "source_amount": "1270000.00",
+          "transformation_step": "ELIM_UK_INV"
+        },
+        {
+          "file_name": "tb_uk.csv",
+          "line_number": 14,
+          "entity_id": "UK",
+          "source_code": "3000",
+          "source_currency": "GBP",
+          "source_amount": "-1000000.00",
+          "transformation_step": "ELIM_UK_SC"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 10,
+          "entity_id": "US",
+          "source_code": "1610",
+          "source_currency": "USD",
+          "source_amount": "8274373.43",
+          "transformation_step": "ERP_INGEST"
+        },
+        {
+          "file_name": "prior_year_group.csv",
+          "line_number": 4,
+          "entity_id": "GROUP",
+          "source_code": "3300",
+          "source_currency": "GBP",
+          "source_amount": "412350.00",
+          "transformation_step": "PRIOR_YEAR_EQUITY_INGEST"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 2,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:opening",
+          "source_currency": "USD",
+          "source_amount": "1.2730",
+          "transformation_step": "POLICY2_CTA_MOVEMENT"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 3,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:average",
+          "source_currency": "USD",
+          "source_amount": "1.2780",
+          "transformation_step": "POLICY2_CTA_MOVEMENT"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 4,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:h2_average",
+          "source_currency": "USD",
+          "source_amount": "1.2840",
+          "transformation_step": "POLICY2_CTA_MOVEMENT"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 5,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:spot",
+          "source_currency": "USD",
+          "source_amount": "1.2645",
+          "transformation_step": "POLICY2_CTA_MOVEMENT"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "POLICY2_CTA_MOVEMENT"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 7,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:opening",
+          "source_currency": "INR",
+          "source_amount": "83.21",
+          "transformation_step": "POLICY2_CTA_MOVEMENT"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 8,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:average",
+          "source_currency": "INR",
+          "source_amount": "83.68",
+          "transformation_step": "POLICY2_CTA_MOVEMENT"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 9,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:h2_average",
+          "source_currency": "INR",
+          "source_amount": "83.95",
+          "transformation_step": "POLICY2_CTA_MOVEMENT"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 10,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:spot",
+          "source_currency": "INR",
+          "source_amount": "83.39",
+          "transformation_step": "POLICY2_CTA_MOVEMENT"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "POLICY2_CTA_MOVEMENT"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 12,
+          "entity_id": "GROUP",
+          "source_code": "GBP/SGD:opening",
+          "source_currency": "SGD",
+          "source_amount": "1.6830",
+          "transformation_step": "POLICY2_CTA_MOVEMENT"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 13,
+          "entity_id": "GROUP",
+          "source_code": "GBP/SGD:average",
+          "source_currency": "SGD",
+          "source_amount": "1.7120",
+          "transformation_step": "POLICY2_CTA_MOVEMENT"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 12,
+          "entity_id": "IN",
+          "source_code": "IN-SC",
+          "source_currency": "INR",
+          "source_amount": "-250000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "tb_in.csv",
+          "line_number": 13,
+          "entity_id": "IN",
+          "source_code": "IN-RE",
+          "source_currency": "INR",
+          "source_amount": "-410000000.00",
+          "transformation_step": "IN_BS_31DEC24"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 2,
+          "entity_id": "IN",
+          "source_code": "IN-REV@2024-04",
+          "source_currency": "INR",
+          "source_amount": "-65600000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 3,
+          "entity_id": "IN",
+          "source_code": "IN-REV@2024-05",
+          "source_currency": "INR",
+          "source_amount": "-67650000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 4,
+          "entity_id": "IN",
+          "source_code": "IN-REV@2024-06",
+          "source_currency": "INR",
+          "source_amount": "-71750000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 11,
+          "entity_id": "IN",
+          "source_code": "IN-COGS@2024-04",
+          "source_currency": "INR",
+          "source_amount": "38400000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 12,
+          "entity_id": "IN",
+          "source_code": "IN-COGS@2024-05",
+          "source_currency": "INR",
+          "source_amount": "39600000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 13,
+          "entity_id": "IN",
+          "source_code": "IN-COGS@2024-06",
+          "source_currency": "INR",
+          "source_amount": "42000000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 20,
+          "entity_id": "IN",
+          "source_code": "IN-EMP@2024-04",
+          "source_currency": "INR",
+          "source_amount": "10240000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 21,
+          "entity_id": "IN",
+          "source_code": "IN-EMP@2024-05",
+          "source_currency": "INR",
+          "source_amount": "10560000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 22,
+          "entity_id": "IN",
+          "source_code": "IN-EMP@2024-06",
+          "source_currency": "INR",
+          "source_amount": "11200000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 29,
+          "entity_id": "IN",
+          "source_code": "IN-RENT@2024-04",
+          "source_currency": "INR",
+          "source_amount": "2240000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 30,
+          "entity_id": "IN",
+          "source_code": "IN-RENT@2024-05",
+          "source_currency": "INR",
+          "source_amount": "2310000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 31,
+          "entity_id": "IN",
+          "source_code": "IN-RENT@2024-06",
+          "source_currency": "INR",
+          "source_amount": "2450000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 38,
+          "entity_id": "IN",
+          "source_code": "IN-DEP@2024-04",
+          "source_currency": "INR",
+          "source_amount": "2880000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 39,
+          "entity_id": "IN",
+          "source_code": "IN-DEP@2024-05",
+          "source_currency": "INR",
+          "source_amount": "2970000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 40,
+          "entity_id": "IN",
+          "source_code": "IN-DEP@2024-06",
+          "source_currency": "INR",
+          "source_amount": "3150000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 47,
+          "entity_id": "IN",
+          "source_code": "IN-OTH@2024-04",
+          "source_currency": "INR",
+          "source_amount": "3200000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 48,
+          "entity_id": "IN",
+          "source_code": "IN-OTH@2024-05",
+          "source_currency": "INR",
+          "source_amount": "3300000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 49,
+          "entity_id": "IN",
+          "source_code": "IN-OTH@2024-06",
+          "source_currency": "INR",
+          "source_amount": "3500000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 56,
+          "entity_id": "IN",
+          "source_code": "IN-FIN@2024-04",
+          "source_currency": "INR",
+          "source_amount": "1024000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 57,
+          "entity_id": "IN",
+          "source_code": "IN-FIN@2024-05",
+          "source_currency": "INR",
+          "source_amount": "1056000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 58,
+          "entity_id": "IN",
+          "source_code": "IN-FIN@2024-06",
+          "source_currency": "INR",
+          "source_amount": "1120000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 65,
+          "entity_id": "IN",
+          "source_code": "IN-TXE@2024-04",
+          "source_currency": "INR",
+          "source_amount": "1856000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 66,
+          "entity_id": "IN",
+          "source_code": "IN-TXE@2024-05",
+          "source_currency": "INR",
+          "source_amount": "1914000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "in_pl_monthly.csv",
+          "line_number": 67,
+          "entity_id": "IN",
+          "source_code": "IN-TXE@2024-06",
+          "source_currency": "INR",
+          "source_amount": "2030000.00",
+          "transformation_step": "IN_Q1_PRE_ACQ_TO_RESERVES"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 6,
+          "entity_id": "GROUP",
+          "source_code": "GBP/USD:closing",
+          "source_currency": "USD",
+          "source_amount": "1.2530",
+          "transformation_step": "FX_TRIANGULATE_LEG1_CLOSING"
+        },
+        {
+          "file_name": "fx_rates.csv",
+          "line_number": 11,
+          "entity_id": "GROUP",
+          "source_code": "USD/INR:closing",
+          "source_currency": "INR",
+          "source_amount": "85.62",
+          "transformation_step": "FX_TRIANGULATE_LEG2_CLOSING"
+        },
+        {
+          "file_name": "tb_us.csv",
+          "line_number": 10,
+          "entity_id": "US",
+          "source_code": "1610",
+          "source_currency": "USD",
+          "source_amount": "8274373.43",
+          "transformation_step": "ERP_INGEST"
+        }
+      ]
+    }
+  },
+  "validation_passed": false
+}
