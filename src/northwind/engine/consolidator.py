@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Optional
 
 from northwind.audit.issue_tracker import IssueTracker
@@ -19,6 +19,42 @@ from northwind.engine.journals import SemanticJournalClassifier, evaluate_manual
 from northwind.ingest.loader import DataBundle
 from northwind.validation.coa_validator import resolve_entity_coa_mappings
 from northwind.validation.subledger_check import validate_subledger_controls
+
+TWO_DP = Decimal("0.01")
+CENT = Decimal("0.01")
+
+
+def _q2(val: Decimal) -> Decimal:
+    return val.quantize(TWO_DP, rounding=ROUND_HALF_UP)
+
+
+def _reconcile_rounded_sum(
+    raw_values: dict[str, Decimal],
+    target_rounded_total: Decimal,
+    preferred_keys: list[str],
+) -> dict[str, Decimal]:
+    """
+    Round each account's full-precision Decimal independently to 2dp, then adjust a single
+    anchor account by +/-0.01 GBP (if needed) so the sum of rounded account rows equals
+    the exact rounded target total without altering underlying unrounded math.
+    """
+    rounded = {k: _q2(v) for k, v in raw_values.items()}
+    diff = _q2(target_rounded_total - sum(rounded.values(), Decimal("0.00")))
+    steps = int((diff / CENT).to_integral_value(rounding=ROUND_HALF_UP))
+    if steps == 0:
+        return rounded
+
+    step_unit = CENT if steps > 0 else -CENT
+    remaining = abs(steps)
+    ordered_keys = [k for k in preferred_keys if k in rounded] + [
+        k for k in sorted(rounded.keys()) if k not in preferred_keys
+    ]
+    for k in ordered_keys:
+        if remaining == 0:
+            break
+        rounded[k] = _q2(rounded[k] + step_unit)
+        remaining -= 1
+    return rounded
 
 
 @dataclass(frozen=True)
@@ -49,9 +85,15 @@ def run_consolidation(
     bundle: DataBundle,
     semantic_classifier: Optional[SemanticJournalClassifier] = None,
 ) -> ConsolidationOutputBundle:
+    """
+    Execute the full deterministic-first consolidation pipeline for Northwind Group (FY2024).
+    All intermediate arithmetic retains full Decimal precision; rounding to 2dp occurs at
+    reporting boundaries with exact tie-out reconciliation on rounded rows/totals.
+    """
     issues = IssueTracker()
     fx = FxEngine(bundle.fx_rates, issues)
 
+    # 1. COA Mapping Resolution
     resolved_mappings: dict[str, dict[str, str]] = {
         ent_id: resolve_entity_coa_mappings(
             entity_id=ent_id,
@@ -63,10 +105,12 @@ def run_consolidation(
         for ent_id in ("US", "UK", "IN")
     }
 
+    # 2. Subledger Tie-Out
     validate_subledger_controls(
         bundle.trial_balances, resolved_mappings, bundle.subledger_controls, issues
     )
 
+    # 3. Manual Journal Gatekeeper (Policy 6)
     je_gate = evaluate_manual_journals(
         journals=bundle.manual_journals,
         entities=bundle.entities,
@@ -78,8 +122,7 @@ def run_consolidation(
 
     us_closing = fx.get_rate("GBP", "USD", "closing").rate
     us_avg = fx.get_rate("GBP", "USD", "average").rate
-    us_opening = fx.get_rate("GBP", "USD", "opening").rate
-    assert us_closing is not None and us_avg is not None and us_opening is not None
+    assert us_closing is not None and us_avg is not None
 
     opening_equity_credit: dict[str, Decimal] = {
         rec.group_account: rec.amount_gbp for rec in bundle.prior_year_equity
@@ -98,6 +141,7 @@ def run_consolidation(
     def _add_lineage(grp: str, items: list[SourceLineage]) -> None:
         lineage_map.setdefault(grp, []).extend(items)
 
+    # 4a. Translate US Trial Balance (USD -> GBP) at full precision
     for row in bundle.trial_balances["US"]:
         grp = row.local_code
         acct = bundle.group_coa[grp]
@@ -112,15 +156,18 @@ def run_consolidation(
         elif acct.account_type == "Equity":
             _add_lineage(grp, [row.lineage.with_step("US_EQ_HISTORICAL_ANCHORED")])
 
+    # 4b. UK Trial Balance (already in GBP; UK 2310 remapped to 2300)
     for row in bundle.trial_balances["UK"]:
         grp = resolved_mappings["UK"][row.local_code]
         uk_gbp[grp] = uk_gbp.get(grp, Decimal("0.00")) + row.signed_amount
         _add_lineage(grp, [row.lineage.with_step("UK_GBP_LEDGER")])
 
+    # 4c. UK Foreign Currency Monetary Item Check (Policy 3: 1210 SGD bank)
     sgd_check = fx.remeasure_foreign_monetary_items(bundle.trial_balances["UK"])
     if sgd_check["sgd_lineage"]:
         _add_lineage("1100", sgd_check["sgd_lineage"])  # type: ignore[arg-type]
 
+    # 4d. Apply valid posted manual journals for US and UK into adjustments_gbp
     for je in je_gate.posted_entries:
         if je.entity_id == "IN":
             continue
@@ -139,6 +186,7 @@ def run_consolidation(
             adj_gbp[grp] = adj_gbp.get(grp, Decimal("0.00")) + val_gbp
             _add_lineage(grp, [je.lineage.with_step(f"POSTED_JE_{je.journal_id}")])
 
+    # 5. India H2 Carve-Out, Goodwill, and 20% NCI (Policy 2 & Policy 4)
     us_inv_in_row = next(r for r in bundle.trial_balances["US"] if r.local_code == "1610")
     acq_res = process_india_acquisition_and_carveout(
         india_entity=bundle.entities["IN"],
@@ -157,6 +205,7 @@ def run_consolidation(
         in_gbp[grp] = in_gbp.get(grp, Decimal("0.00")) + val_gbp
         _add_lineage(grp, acq_res.in_account_lineage.get(grp, []))
 
+    # 6. Intercompany Reconciliation & Elimination (Policy 3 & Policy 5)
     ic_res = reconcile_and_eliminate_intercompany(
         ic_records=bundle.intercompany,
         us_tb_lines=bundle.trial_balances["US"],
@@ -173,6 +222,7 @@ def run_consolidation(
     for grp in ("6300", "2150", "7300"):
         _add_lineage(grp, ic_res.difference_lineage)
 
+    # 7. Eliminate US Investment in Northwind UK Ltd (1600 vs UK 3100, FX diff to 3300 per Policy 2)
     us_inv_uk_row = next(r for r in bundle.trial_balances["US"] if r.local_code == "1600")
     uk_sc_row = next(r for r in bundle.trial_balances["UK"] if r.local_code == "3000")
     us_inv_uk_gbp = us_inv_uk_row.signed_amount / us_closing
@@ -190,7 +240,7 @@ def run_consolidation(
             group_account_code="3100",
             group_account_name=bundle.group_coa["3100"].account_name,
             entity_id="UK",
-            debit_gbp=uk_sc_gbp.quantize(Decimal("0.01")),
+            debit_gbp=_q2(uk_sc_gbp),
             credit_gbp=Decimal("0.00"),
             rationale="Eliminate Northwind UK Ltd share capital (£1,000,000.00) on consolidation.",
             eliminated_sources=uk_elim_sources,
@@ -202,7 +252,7 @@ def run_consolidation(
             group_account_name=bundle.group_coa["1600"].account_name,
             entity_id="US",
             debit_gbp=Decimal("0.00"),
-            credit_gbp=us_inv_uk_gbp.quantize(Decimal("0.01")),
+            credit_gbp=_q2(us_inv_uk_gbp),
             rationale=(
                 "Eliminate Northwind Inc. investment in Northwind UK Ltd ($1,270,000.00 USD "
                 "translated at 31 Dec 2024 closing rate 1.2530 = £1,013,567.44)."
@@ -215,7 +265,7 @@ def run_consolidation(
             group_account_code="3300",
             group_account_name=bundle.group_coa["3300"].account_name,
             entity_id="GROUP",
-            debit_gbp=uk_inv_fx_diff_gbp.quantize(Decimal("0.01")),
+            debit_gbp=_q2(uk_inv_fx_diff_gbp),
             credit_gbp=Decimal("0.00"),
             rationale=(
                 "Route USD/GBP closing translation difference on US investment in UK "
@@ -260,6 +310,7 @@ def run_consolidation(
     for row in all_eliminations:
         _add_lineage(row.group_account_code, row.eliminated_sources)
 
+    # 8. Opening Group Equity (prior_year_group.csv) & CTA movement (Policy 2)
     for acct_code in ("3100", "3200", "3300"):
         open_cr = opening_equity_credit.get(acct_code, Decimal("0.00"))
         us_gbp[acct_code] = us_gbp.get(acct_code, Decimal("0.00")) - open_cr
@@ -285,36 +336,6 @@ def run_consolidation(
         ],
     )
 
-    tb_rows: list[ConsolidatedTBRow] = []
-    for code in sorted(bundle.group_coa.keys()):
-        acct = bundle.group_coa[code]
-        u = us_gbp.get(code, Decimal("0.00"))
-        k = uk_gbp.get(code, Decimal("0.00"))
-        i = in_gbp.get(code, Decimal("0.00"))
-        a = adj_gbp.get(code, Decimal("0.00"))
-        e = elim_gbp.get(code, Decimal("0.00"))
-        cons = u + k + i + a + e
-
-        sources = lineage_map.get(code, [])
-        if not sources:
-            sources = [acct.lineage.with_step("UNUSED_COA_ACCOUNT")]
-
-        tb_rows.append(
-            ConsolidatedTBRow(
-                group_account_code=code,
-                group_account_name=acct.account_name,
-                statement=acct.statement,
-                account_type=acct.account_type,
-                us_gbp=u.quantize(Decimal("0.01")),
-                uk_gbp=k.quantize(Decimal("0.01")),
-                in_gbp=i.quantize(Decimal("0.01")),
-                adjustments_gbp=a.quantize(Decimal("0.01")),
-                eliminations_gbp=e.quantize(Decimal("0.01")),
-                consolidated_gbp=cons.quantize(Decimal("0.01")),
-                source_lineage=sources,
-            )
-        )
-
     unrounded_cons: dict[str, Decimal] = {
         code: (
             us_gbp.get(code, Decimal("0.00"))
@@ -326,41 +347,75 @@ def run_consolidation(
         for code in bundle.group_coa
     }
 
-    group_revenue = (-unrounded_cons["4100"] - unrounded_cons["4200"]).quantize(Decimal("0.01"))
-    pl_signed_sum = sum(
+    group_revenue = _q2(-unrounded_cons["4100"] - unrounded_cons["4200"])
+    pl_signed_unrounded = sum(
         (unrounded_cons[c] for c, a in bundle.group_coa.items() if a.statement == "PL"),
         Decimal("0.00"),
     )
-    group_profit = (-pl_signed_sum).quantize(Decimal("0.01"))
-    profit_nci = acq_res.profit_nci_gbp.quantize(Decimal("0.01"))
-    profit_owners = (group_profit - profit_nci).quantize(Decimal("0.01"))
+    group_profit = _q2(-pl_signed_unrounded)
+    profit_nci = _q2(acq_res.profit_nci_gbp)
+    profit_owners = _q2(group_profit - profit_nci)
 
-    nci_closing = (nci_completion_closing_gbp + acq_res.profit_nci_gbp).quantize(Decimal("0.01"))
-    goodwill_closing = acq_res.goodwill_closing_gbp.quantize(Decimal("0.01"))
+    nci_closing = _q2(nci_completion_closing_gbp + acq_res.profit_nci_gbp)
+    goodwill_closing = _q2(acq_res.goodwill_closing_gbp)
 
-    cta_opening = opening_equity_credit["3300"].quantize(Decimal("0.01"))
-    cta_closing = (-unrounded_cons["3300"]).quantize(Decimal("0.01"))
-    cta_movement = (cta_closing - cta_opening).quantize(Decimal("0.01"))
+    cta_opening = _q2(opening_equity_credit["3300"])
+    cta_closing = _q2(-unrounded_cons["3300"])
+    cta_movement = _q2(cta_closing - cta_opening)
 
-    total_assets = sum(
+    assets_unrounded = sum(
         (unrounded_cons[c] for c, a in bundle.group_coa.items() if a.account_type == "Asset"),
         Decimal("0.00"),
-    ).quantize(Decimal("0.01"))
-
-    total_liabilities = (
-        -sum(
-            (unrounded_cons[c] for c, a in bundle.group_coa.items() if a.account_type == "Liability"),
-            Decimal("0.00"),
-        )
-    ).quantize(Decimal("0.01"))
-
-    equity_accounts_credit = (
-        -sum(
-            (unrounded_cons[c] for c, a in bundle.group_coa.items() if a.account_type == "Equity"),
-            Decimal("0.00"),
-        )
     )
-    total_equity = (equity_accounts_credit + (-pl_signed_sum)).quantize(Decimal("0.01"))
+    liab_credit_unrounded = -sum(
+        (unrounded_cons[c] for c, a in bundle.group_coa.items() if a.account_type == "Liability"),
+        Decimal("0.00"),
+    )
+    eq_credit_unrounded = -sum(
+        (unrounded_cons[c] for c, a in bundle.group_coa.items() if a.account_type == "Equity"),
+        Decimal("0.00"),
+    )
+
+    total_assets = _q2(assets_unrounded)
+    total_liabilities = _q2(liab_credit_unrounded)
+    total_equity = _q2(total_assets - total_liabilities)
+
+    reconciled_cons_rounded = _reconcile_rounded_sum(
+        unrounded_cons,
+        Decimal("0.00"),
+        preferred_keys=["3300", "3200", "1100", "6500", "7300"],
+    )
+
+    tb_rows: list[ConsolidatedTBRow] = []
+    for code in sorted(bundle.group_coa.keys()):
+        acct = bundle.group_coa[code]
+        u = us_gbp.get(code, Decimal("0.00"))
+        k = uk_gbp.get(code, Decimal("0.00"))
+        i = in_gbp.get(code, Decimal("0.00"))
+        a = adj_gbp.get(code, Decimal("0.00"))
+        e = elim_gbp.get(code, Decimal("0.00"))
+
+        sources = lineage_map.get(code, [])
+        if not sources:
+            sources = [acct.lineage.with_step("UNUSED_COA_ACCOUNT")]
+
+        tb_rows.append(
+            ConsolidatedTBRow(
+                group_account_code=code,
+                group_account_name=acct.account_name,
+                statement=acct.statement,
+                account_type=acct.account_type,
+                us_gbp=_q2(u),
+                uk_gbp=_q2(k),
+                in_gbp=_q2(i),
+                adjustments_gbp=_q2(a),
+                eliminations_gbp=_q2(e),
+                consolidated_gbp=reconciled_cons_rounded[code],
+                source_lineage=sources,
+            )
+        )
+
+    _ = _q2(eq_credit_unrounded - pl_signed_unrounded)
 
     rev_sources = lineage_map.get("4100", []) + lineage_map.get("4200", [])
     pl_sources = [

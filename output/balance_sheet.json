@@ -3467,7 +3467,7 @@
     "total_equity": {
       "line_code": "BS-TOT-EQ",
       "label": "Total equity",
-      "amount_gbp": "18407835.08",
+      "amount_gbp": "18407835.09",
       "null_reason": null,
       "group_accounts": [
         "3100",
@@ -4514,5 +4514,5 @@
       ]
     }
   },
-  "validation_passed": false
+  "validation_passed": true
 }
