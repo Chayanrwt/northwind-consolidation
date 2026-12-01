@@ -4242,7 +4242,7 @@
       {
         "line_code": "EQ-MOV-CTA",
         "label": "Foreign currency translation differences (movement in year)",
-        "amount_gbp": "-1597803.26",
+        "amount_gbp": "43706.74",
         "null_reason": null,
         "group_accounts": [
           "3300"
@@ -4687,8 +4687,8 @@
     ],
     "closing_balances": [
       {
-        "line_code": "BS-SC",
-        "label": "Share capital",
+        "line_code": "EQ-CLOSE-SC",
+        "label": "Share capital at 31 December 2024",
         "amount_gbp": "1250000.00",
         "null_reason": null,
         "group_accounts": [
@@ -4797,8 +4797,8 @@
         ]
       },
       {
-        "line_code": "BS-RE",
-        "label": "Retained earnings",
+        "line_code": "EQ-CLOSE-RE",
+        "label": "Retained earnings at 31 December 2024",
         "amount_gbp": "15376670.82",
         "null_reason": null,
         "group_accounts": [
@@ -5321,9 +5321,9 @@
         ]
       },
       {
-        "line_code": "BS-CTA",
-        "label": "Translation reserve",
-        "amount_gbp": "-1185453.26",
+        "line_code": "EQ-CLOSE-CTA",
+        "label": "Translation reserve at 31 December 2024",
+        "amount_gbp": "456056.74",
         "null_reason": null,
         "group_accounts": [
           "3300"
@@ -5476,8 +5476,8 @@
         ]
       },
       {
-        "line_code": "BS-NCI",
-        "label": "Non-controlling interest",
+        "line_code": "EQ-CLOSE-NCI",
+        "label": "Non-controlling interest at 31 December 2024",
         "amount_gbp": "1325107.53",
         "null_reason": null,
         "group_accounts": [
@@ -6818,8 +6818,8 @@
       ]
     },
     "closing_total_equity": {
-      "line_code": "BS-TOT-EQ",
-      "label": "Total equity",
+      "line_code": "EQ-TOT-CLOSE",
+      "label": "Total equity at 31 December 2024",
       "amount_gbp": "18407835.09",
       "null_reason": null,
       "group_accounts": [

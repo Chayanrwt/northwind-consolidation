@@ -52,3 +52,31 @@ def test_end_to_end_consolidation_invariants_and_outputs(tmp_path: Path) -> None
     assert ctrl["sgd_bank_gbp"]["value"] is None
     assert "40,000.00 SGD" in ctrl["sgd_bank_gbp"]["null_reason"]
     assert ctrl["goodwill_closing"]["value"] == 1375815.07
+
+
+def test_changes_in_equity_roll_forward_ties_to_zero(tmp_path: Path) -> None:
+    out_dir = tmp_path / "output"
+    result = run_pipeline(DATA_DIR, out_dir, initials="cr")
+    stmts = build_financial_statements(result)
+    cie = stmts["changes_in_equity"]
+
+    assert cie.validation_passed is True
+
+    open_items = cie.sections["opening_balances"]
+    mov_items = cie.sections["movements"]
+    close_items = cie.sections["closing_balances"]
+
+    assert [i.line_code for i in close_items] == [
+        "EQ-CLOSE-SC",
+        "EQ-CLOSE-RE",
+        "EQ-CLOSE-CTA",
+        "EQ-CLOSE-NCI",
+    ]
+
+    open_sum = sum((i.amount_gbp or Decimal("0.00") for i in open_items), Decimal("0.00"))
+    mov_sum = sum((i.amount_gbp or Decimal("0.00") for i in mov_items), Decimal("0.00"))
+    close_sum = sum((i.amount_gbp or Decimal("0.00") for i in close_items), Decimal("0.00"))
+
+    assert (open_sum + mov_sum).quantize(Decimal("0.01")) == close_sum.quantize(Decimal("0.01"))
+    assert close_sum.quantize(Decimal("0.01")) == cie.totals["closing_total_equity"].amount_gbp
+    assert close_sum.quantize(Decimal("0.01")) == result.total_equity_gbp

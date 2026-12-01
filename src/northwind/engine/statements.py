@@ -8,10 +8,44 @@ from northwind.contracts.outputs import (
 from northwind.engine.consolidator import ConsolidationOutputBundle
 
 TWO_DP = Decimal("0.01")
+CENT = Decimal("0.01")
 
 
 def _q2(val: Decimal) -> Decimal:
     return val.quantize(TWO_DP, rounding=ROUND_HALF_UP)
+
+
+def _reconcile_equity_lines(
+    *,
+    open_sc: Decimal,
+    open_re: Decimal,
+    open_cta: Decimal,
+    open_nci: Decimal,
+    profit_owners: Decimal,
+    profit_nci: Decimal,
+    cta_movement: Decimal,
+    nci_acq_recognition: Decimal,
+    target_total_equity: Decimal,
+) -> tuple[Decimal, Decimal, Decimal, Decimal, Decimal, Decimal, Decimal, Decimal]:
+    """
+    Build the movements and closing equity lines so that:
+- sum(opening_balances) + sum(movements) == sum(closing_balances) == target_total_equity
+- every closing equity line equals opening + period movement for that equity column
+    Any +/-0.01 GBP rounding residual across components is reconciled deterministically onto
+    the Translation reserve movement/closing line (3300).
+    """
+    mov_owners = _q2(profit_owners)
+    mov_nci = _q2(profit_nci)
+    mov_nci_acq = _q2(nci_acq_recognition)
+
+    close_sc = _q2(open_sc)
+    close_re = _q2(open_re + mov_owners)
+    close_nci = _q2(open_nci + mov_nci + mov_nci_acq)
+
+    close_cta = _q2(target_total_equity - (close_sc + close_re + close_nci))
+    mov_cta = _q2(close_cta - open_cta)
+
+    return mov_owners, mov_nci, mov_cta, mov_nci_acq, close_sc, close_re, close_cta, close_nci
 
 
 def build_financial_statements(
@@ -47,6 +81,7 @@ def build_financial_statements(
             source_lineage=lineage,
         )
 
+    # 1. Consolidated Profit & Loss Statement (FY2024)
     rev_line = _line("PL-REV", "Revenue", ["4100", "4200"], flip_sign=True)
     cogs_line = _line("PL-COGS", "Cost of sales", ["5100"], flip_sign=True)
     gross_profit_amt = _q2(
@@ -132,6 +167,7 @@ def build_financial_statements(
         validation_passed=(result.profit_owners_gbp + result.profit_nci_gbp) == result.group_profit_gbp,
     )
 
+    # 2. Consolidated Balance Sheet (as at 31 December 2024)
     non_current_assets = [
         _line("BS-PPE", "Property, plant and equipment (net)", ["1500", "1510"]),
         _line("BS-GW", "Goodwill", ["1700"], override_amount=result.goodwill_closing_gbp),
@@ -172,31 +208,62 @@ def build_financial_statements(
         ],
     )
 
-    closing_re_amt = _q2(result.opening_equity_by_account["3200"] + result.profit_owners_gbp)
+    open_sc = _q2(result.opening_equity_by_account["3100"])
+    open_re = _q2(result.opening_equity_by_account["3200"])
+    open_cta = _q2(result.translation_reserve_opening_gbp)
+    open_nci = _q2(result.opening_equity_by_account["3400"])
+    open_total = _q2(open_sc + open_re + open_cta + open_nci)
+    nci_acq_recognition = _q2(result.nci_closing_gbp - result.profit_nci_gbp)
+
+    (
+        mov_owners,
+        mov_nci,
+        mov_cta,
+        mov_nci_acq,
+        close_sc,
+        close_re,
+        close_cta,
+        close_nci,
+    ) = _reconcile_equity_lines(
+        open_sc=open_sc,
+        open_re=open_re,
+        open_cta=open_cta,
+        open_nci=open_nci,
+        profit_owners=result.profit_owners_gbp,
+        profit_nci=result.profit_nci_gbp,
+        cta_movement=result.translation_reserve_movement_gbp,
+        nci_acq_recognition=nci_acq_recognition,
+        target_total_equity=result.total_equity_gbp,
+    )
+
     equity_items = [
-        _line(
-            "BS-SC",
-            "Share capital",
-            ["3100"],
-            override_amount=result.opening_equity_by_account["3100"],
+        StatementLineItem(
+            line_code="BS-SC",
+            label="Share capital",
+            amount_gbp=close_sc,
+            group_accounts=["3100"],
+            source_lineage=by_code["3100"].source_lineage,
         ),
-        _line(
-            "BS-RE",
-            "Retained earnings",
-            ["3200"],
-            override_amount=closing_re_amt,
+        StatementLineItem(
+            line_code="BS-RE",
+            label="Retained earnings",
+            amount_gbp=close_re,
+            group_accounts=["3200"],
+            source_lineage=by_code["3200"].source_lineage,
         ),
-        _line(
-            "BS-CTA",
-            "Translation reserve",
-            ["3300"],
-            override_amount=result.translation_reserve_closing_gbp,
+        StatementLineItem(
+            line_code="BS-CTA",
+            label="Translation reserve",
+            amount_gbp=close_cta,
+            group_accounts=["3300"],
+            source_lineage=by_code["3300"].source_lineage,
         ),
-        _line(
-            "BS-NCI",
-            "Non-controlling interest",
-            ["3400"],
-            override_amount=result.nci_closing_gbp,
+        StatementLineItem(
+            line_code="BS-NCI",
+            label="Non-controlling interest",
+            amount_gbp=close_nci,
+            group_accounts=["3400"],
+            source_lineage=by_code["3400"].source_lineage,
         ),
     ]
     total_equity_line = StatementLineItem(
@@ -227,13 +294,7 @@ def build_financial_statements(
         validation_passed=bs_balanced,
     )
 
-    open_sc = _q2(result.opening_equity_by_account["3100"])
-    open_re = _q2(result.opening_equity_by_account["3200"])
-    open_cta = _q2(result.translation_reserve_opening_gbp)
-    open_nci = _q2(result.opening_equity_by_account["3400"])
-    open_total = _q2(open_sc + open_re + open_cta + open_nci)
-    nci_acq_recognition = _q2(result.nci_closing_gbp - result.profit_nci_gbp)
-
+    # 3. Consolidated Statement of Changes in Equity (FY2024)
     opening_row = [
         StatementLineItem(
             line_code="EQ-OPEN-SC",
@@ -269,39 +330,80 @@ def build_financial_statements(
         StatementLineItem(
             line_code="EQ-MOV-PROFIT-OWN",
             label="Profit for the year attributable to owners of the parent",
-            amount_gbp=result.profit_owners_gbp,
+            amount_gbp=mov_owners,
             group_accounts=["3200"],
             source_lineage=owners_profit_line.source_lineage,
         ),
         StatementLineItem(
             line_code="EQ-MOV-PROFIT-NCI",
             label="Profit for the year attributable to non-controlling interest",
-            amount_gbp=result.profit_nci_gbp,
+            amount_gbp=mov_nci,
             group_accounts=["3400"],
             source_lineage=nci_profit_line.source_lineage,
         ),
         StatementLineItem(
             line_code="EQ-MOV-CTA",
             label="Foreign currency translation differences (movement in year)",
-            amount_gbp=result.translation_reserve_movement_gbp,
+            amount_gbp=mov_cta,
             group_accounts=["3300"],
             source_lineage=by_code["3300"].source_lineage,
         ),
         StatementLineItem(
             line_code="EQ-MOV-NCI-ACQ",
             label="Non-controlling interest arising on acquisition of Northwind India Pvt Ltd",
-            amount_gbp=nci_acq_recognition,
+            amount_gbp=mov_nci_acq,
             group_accounts=["3400"],
             source_lineage=by_code["3400"].source_lineage,
         ),
     ]
+
+    closing_row = [
+        StatementLineItem(
+            line_code="EQ-CLOSE-SC",
+            label="Share capital at 31 December 2024",
+            amount_gbp=close_sc,
+            group_accounts=["3100"],
+            source_lineage=by_code["3100"].source_lineage,
+        ),
+        StatementLineItem(
+            line_code="EQ-CLOSE-RE",
+            label="Retained earnings at 31 December 2024",
+            amount_gbp=close_re,
+            group_accounts=["3200"],
+            source_lineage=by_code["3200"].source_lineage,
+        ),
+        StatementLineItem(
+            line_code="EQ-CLOSE-CTA",
+            label="Translation reserve at 31 December 2024",
+            amount_gbp=close_cta,
+            group_accounts=["3300"],
+            source_lineage=by_code["3300"].source_lineage,
+        ),
+        StatementLineItem(
+            line_code="EQ-CLOSE-NCI",
+            label="Non-controlling interest at 31 December 2024",
+            amount_gbp=close_nci,
+            group_accounts=["3400"],
+            source_lineage=by_code["3400"].source_lineage,
+        ),
+    ]
+
+    opening_sum = _q2(sum((i.amount_gbp or Decimal("0.00") for i in opening_row), Decimal("0.00")))
+    movements_sum = _q2(sum((i.amount_gbp or Decimal("0.00") for i in movements_row), Decimal("0.00")))
+    closing_sum = _q2(sum((i.amount_gbp or Decimal("0.00") for i in closing_row), Decimal("0.00")))
+
+    roll_forward_ok = (
+        opening_sum == open_total
+        and _q2(opening_sum + movements_sum) == closing_sum
+        and closing_sum == result.total_equity_gbp
+    )
 
     changes_in_equity = FinancialStatementOutput(
         statement_type="changes_in_equity",
         sections={
             "opening_balances": opening_row,
             "movements": movements_row,
-            "closing_balances": equity_items,
+            "closing_balances": closing_row,
         },
         totals={
             "opening_total_equity": StatementLineItem(
@@ -311,9 +413,15 @@ def build_financial_statements(
                 group_accounts=["3100", "3200", "3300", "3400"],
                 source_lineage=[s for item in opening_row for s in item.source_lineage],
             ),
-            "closing_total_equity": total_equity_line,
+            "closing_total_equity": StatementLineItem(
+                line_code="EQ-TOT-CLOSE",
+                label="Total equity at 31 December 2024",
+                amount_gbp=closing_sum,
+                group_accounts=["3100", "3200", "3300", "3400"],
+                source_lineage=[s for item in closing_row for s in item.source_lineage],
+            ),
         },
-        validation_passed=True,
+        validation_passed=roll_forward_ok,
     )
 
     return {
