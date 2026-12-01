@@ -109,6 +109,15 @@ def process_india_acquisition_and_carveout(
                 row.lineage.with_step("IN_BS_31DEC24")
             )
 
+    # Bridge Q1 pre-acquisition profit (18,000,000 INR) into India's 3200 Reserves so
+    # 31 Dec 2024 BS reserves equal completion reserves (410M + 18M = 428M INR) before ELIM-IN-ACQ-02.
+    inr_by_group["3200"] = inr_by_group.get("3200", Decimal("0.00")) - q1_profit_inr
+    lineage_by_group.setdefault("3200", []).extend(
+        rec.lineage.with_step("IN_Q1_PRE_ACQ_TO_RESERVES")
+        for rec in in_monthly_pl
+        if rec.month in {"2024-04", "2024-05", "2024-06"}
+    )
+
     h2_months = {"2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12"}
     for rec in in_monthly_pl:
         if rec.month in h2_months:

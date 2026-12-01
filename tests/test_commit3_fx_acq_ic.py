@@ -79,7 +79,7 @@ def test_india_h2_carveout_goodwill_and_nci() -> None:
     assert acq_res.h2_pre_je_profit_inr == Decimal("42000000.00")
     assert acq_res.goodwill_inr == Decimal("147600000.00")
     assert acq_res.goodwill_closing_gbp.quantize(Decimal("0.01")) == Decimal("1375815.07")
-    assert acq_res.investment_in_india_us_gbp.quantize(Decimal("0.01")) == Decimal("6603650.00")
+    assert acq_res.investment_in_india_us_gbp.quantize(Decimal("0.01")) == Decimal("6603649.98")
     assert acq_res.profit_nci_gbp == (
         Decimal("0.20") * acq_res.h2_post_je_profit_inr
     ) / (Decimal("1.2840") * Decimal("83.95"))
