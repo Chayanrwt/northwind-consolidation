@@ -1894,7 +1894,7 @@
       {
         "line_code": "BS-CTA",
         "label": "Translation reserve",
-        "amount_gbp": "-1185453.26",
+        "amount_gbp": "456056.74",
         "null_reason": null,
         "group_accounts": [
           "3300"
